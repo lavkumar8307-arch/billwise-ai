@@ -139,14 +139,18 @@ export async function POST(request: Request): Promise<Response> {
 
     if (body.mode === "extract_and_audit") {
       const apiKey = process.env.GEMINI_API_KEY?.trim();
-      const model = process.env.GEMINI_MODEL?.trim();
-      if (!apiKey || !model) {
+      const rawModel = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+      const model =
+        rawModel === "gemini-2.5-flash-lite" || rawModel === "gemini-2.5-flash"
+          ? "gemini-3.5-flash-lite"
+          : rawModel;
+      if (!apiKey) {
         return Response.json(
           {
             ok: false,
             error: {
               message:
-                "GEMINI_API_KEY or GEMINI_MODEL is not configured. You can still enter values manually.",
+                "GEMINI_API_KEY is not configured. You can still enter values manually.",
             },
           },
           { status: 500 }
