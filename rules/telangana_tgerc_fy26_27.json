@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceName": "TGERC Retail Supply Tariff Order FY 2026-27 (title and order number to be confirmed)",
+  "sourceUrl": "",
+  "effectiveDate": null,
+  "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+  "disclaimer": "Sample/simulated rule data for a hackathon prototype. Every numeric tariff, charge, duty, subsidy and surcharge value below is an unconfirmed placeholder. Outputs built on this file are a preliminary audit only and not an official determination. Verify against the official TGERC tariff order and the DISCOM notification before relying on any result.",
+  "placeholderTag": "UNVERIFIED_PLACEHOLDER — verify against official order",
+  "utilityType": "electricity",
+  "category": "LT-I Domestic",
+  "currency": "INR",
+  "billingCycle": "monthly",
+  "utilityBoards": [
+    {
+      "code": "TGSPDCL",
+      "name": "Telangana Southern Power Distribution Company Limited",
+      "region": "Southern Telangana",
+      "officialUrl": "",
+      "helpline": "1912",
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    {
+      "code": "TGNPDCL",
+      "name": "Telangana Northern Power Distribution Company Limited",
+      "region": "Northern Telangana",
+      "officialUrl": "",
+      "helpline": "1912",
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    }
+  ],
+  "domesticLtISlabs": {
+    "unit": "kWh per month",
+    "ratesApplyToBoards": ["TGSPDCL", "TGNPDCL"],
+    "cliffBehavior": {
+      "type": null,
+      "candidateTypes": ["TELESCOPIC_INCREMENTAL", "NON_TELESCOPIC_ALL_UNITS_AT_SLAB_RATE"],
+      "note": "UNVERIFIED_PLACEHOLDER — verify against official order. The auditEngine must not assume either behavior until confirmed; use the controlled fallback and show the slab-cliff check as 'unconfirmed'."
+    },
+    "slabs": [
+      {
+        "slabId": "LT1_0_100",
+        "label": "0-100 units",
+        "minUnits": 0,
+        "maxUnits": 100,
+        "ratePerUnit": null,
+        "rateStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+        "cliffBehavior": "UNVERIFIED_PLACEHOLDER — verify against official order"
+      },
+      {
+        "slabId": "LT1_101_200",
+        "label": "101-200 units",
+        "minUnits": 101,
+        "maxUnits": 200,
+        "ratePerUnit": null,
+        "rateStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+        "cliffBehavior": "UNVERIFIED_PLACEHOLDER — verify against official order"
+      },
+      {
+        "slabId": "LT1_ABOVE_200",
+        "label": "Above 200 units",
+        "minUnits": 201,
+        "maxUnits": null,
+        "ratePerUnit": null,
+        "rateStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+        "cliffBehavior": "UNVERIFIED_PLACEHOLDER — verify against official order",
+        "note": "Official tariff may split this tier further (e.g. 201-300, 301-400, 401-800, above 800). UNVERIFIED_PLACEHOLDER — verify against official order."
+      }
+    ]
+  },
+  "fixedCharges": {
+    "applicable": null,
+    "basis": "per kW per month or per connection (UNVERIFIED_PLACEHOLDER — verify against official order)",
+    "amount": null,
+    "amountStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "customerCharges": {
+    "applicable": null,
+    "basis": "per month",
+    "amount": null,
+    "amountStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "dutyPerUnit": {
+    "applicable": null,
+    "unit": "INR per kWh",
+    "amount": null,
+    "amountStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+    "note": "Electricity duty / ED rate and its applicability to domestic consumers must be confirmed."
+  },
+  "subsidyRules": [
+    {
+      "schemeId": "GRUHA_JYOTHI",
+      "schemeName": "Gruha Jyothi (zero-bill scheme for eligible domestic consumers)",
+      "eligibilityNotes": "Intended for eligible domestic households up to a monthly consumption ceiling, linked to a valid service connection and beneficiary registration. Exact consumption ceiling, document requirements and billing treatment are UNVERIFIED_PLACEHOLDER — verify against official order.",
+      "consumptionCeilingUnits": null,
+      "billingTreatment": "UNVERIFIED_PLACEHOLDER — verify against official order",
+      "appliesToBoards": ["TGSPDCL", "TGNPDCL"],
+      "sourceName": "Telangana Government / DISCOM scheme notification (to be confirmed)",
+      "sourceUrl": "",
+      "effectiveDate": null,
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    }
+  ],
+  "surchargeRules": [
+    {
+      "surchargeId": "FPPCA",
+      "name": "Fuel and Power Purchase Cost Adjustment (FPPCA)",
+      "applicable": null,
+      "ratePerUnit": null,
+      "basis": "per kWh, period-specific",
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    {
+      "surchargeId": "TRUE_UP",
+      "name": "True-up / true-down charges",
+      "applicable": null,
+      "ratePerUnit": null,
+      "basis": "per kWh, period-specific",
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    {
+      "surchargeId": "LATE_PAYMENT",
+      "name": "Delayed payment surcharge",
+      "applicable": null,
+      "amount": null,
+      "basis": "UNVERIFIED_PLACEHOLDER — verify against official order",
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    }
+  ],
+  "grievanceRouting": {
+    "tier1": "1912 (DISCOM helpline)",
+    "tier2": "Customer Service Centre (CSC) written complaint record",
+    "tier3": "CGRF (see rules/districts.json for CGRF-I / CGRF-II mapping)",
+    "tier4": "Neutral RTI request to PIO",
+    "tier5": "Vidyut Ombudsman",
+    "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "controlledFallback": {
+    "behavior": "When any required rate is null, auditEngine marks the dependent check as 'unconfirmed', skips arithmetic on that component, and surfaces the placeholder tag in the UI and PDFs.",
+    "tag": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  }
+}

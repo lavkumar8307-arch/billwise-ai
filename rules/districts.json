@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceName": "Telangana administrative districts mapped to DISCOM, water authority and CGRF forum (compiled for prototype; official circle/division mapping to be confirmed)",
+  "sourceUrl": "",
+  "effectiveDate": null,
+  "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+  "disclaimer": "Sample/simulated mapping for a hackathon prototype. District-to-DISCOM boundaries, water authority coverage, CGRF forum jurisdiction and PIN prefixes are unconfirmed and several districts are split across DISCOMs or authorities. Always let the user confirm the utility printed on their bill. Preliminary audit only.",
+  "placeholderTag": "UNVERIFIED_PLACEHOLDER — verify against official order",
+  "officialDomainAllowlist": [],
+  "officialDomainAllowlistStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+  "cgrfForums": {
+    "CGRF-I": {
+      "label": "CGRF-I (forum serving TGSPDCL; location to be confirmed)",
+      "boards": ["TGSPDCL"],
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    "CGRF-II": {
+      "label": "CGRF-II (forum serving TGNPDCL; location to be confirmed)",
+      "boards": ["TGNPDCL"],
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    "CGRF_PLACEHOLDER": {
+      "label": "CGRF forum to be confirmed",
+      "boards": [],
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    }
+  },
+  "waterAuthorityCodes": {
+    "HMWSSB": "Hyderabad Metropolitan Water Supply and Sewerage Board",
+    "HMWSSB_PARTIAL": "Parts of the district may be served by HMWSSB; confirm from the bill",
+    "MUNICIPAL_FALLBACK": "Local municipality / municipal corporation / gram panchayat; no tariff loaded"
+  },
+  "districts": [
+    { "districtName": "Hyderabad", "utilityBoard": "TGSPDCL", "waterAuthority": "HMWSSB", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["500"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Rangareddy", "utilityBoard": "TGSPDCL", "waterAuthority": "HMWSSB_PARTIAL", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["500", "501"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Medchal-Malkajgiri", "utilityBoard": "TGSPDCL", "waterAuthority": "HMWSSB_PARTIAL", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["500", "501"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Vikarabad", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["501"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Sangareddy", "utilityBoard": "TGSPDCL", "waterAuthority": "HMWSSB_PARTIAL", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["502"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Medak", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["502"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Siddipet", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["502"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Mahabubnagar", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["509"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Nagarkurnool", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["509"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Wanaparthy", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["509"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Jogulamba Gadwal", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["509"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Narayanpet", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["509"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Nalgonda", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["508"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Suryapet", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["508"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Yadadri Bhuvanagiri", "utilityBoard": "TGSPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-I", "samplePinPrefixes": ["508"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Kamareddy", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["503"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Nizamabad", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["503"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Adilabad", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["504"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Nirmal", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["504"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Mancherial", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["504"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Kumuram Bheem Asifabad", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["504"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Karimnagar", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["505"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Jagtial", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["505"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Peddapalli", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["505"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Rajanna Sircilla", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["505"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Warangal", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["506"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Hanamkonda", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["506"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Jangaon", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["506"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Mahabubabad", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["506"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Jayashankar Bhupalpally", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["506"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Mulugu", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["506"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Khammam", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["507"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" },
+    { "districtName": "Bhadradri Kothagudem", "utilityBoard": "TGNPDCL", "waterAuthority": "MUNICIPAL_FALLBACK", "cgrfForum": "CGRF-II", "samplePinPrefixes": ["507"], "officialDomainAllowlist": [], "mappingStatus": "UNVERIFIED_PLACEHOLDER — verify against official order" }
+  ],
+  "fallback": {
+    "unknownDistrict": {
+      "utilityBoard": null,
+      "waterAuthority": "MUNICIPAL_FALLBACK",
+      "cgrfForum": "CGRF_PLACEHOLDER",
+      "behavior": "Ask the user to choose the DISCOM printed on the bill and show the placeholder tag."
+    },
+    "tag": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  }
+}

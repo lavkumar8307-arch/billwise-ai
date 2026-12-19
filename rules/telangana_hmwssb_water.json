@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceName": "HMWSSB domestic water tariff and Telangana Government water-bill relief notifications (titles and order numbers to be confirmed)",
+  "sourceUrl": "",
+  "effectiveDate": null,
+  "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+  "disclaimer": "Sample/simulated rule data for a hackathon prototype. All water tariff slabs, cess percentages, rebate conditions and minimum charges below are unconfirmed placeholders. Outputs are a preliminary audit only and not an official determination. Verify against the official HMWSSB / Telangana Government order before relying on any result.",
+  "placeholderTag": "UNVERIFIED_PLACEHOLDER — verify against official order",
+  "utilityType": "water",
+  "utilityBoard": {
+    "code": "HMWSSB",
+    "name": "Hyderabad Metropolitan Water Supply and Sewerage Board",
+    "officialUrl": "",
+    "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "category": "Domestic",
+  "currency": "INR",
+  "billingCycle": "monthly",
+  "domesticVolumetricSlabs": {
+    "unit": "KL (kilolitres) per month",
+    "cliffBehavior": {
+      "type": null,
+      "candidateTypes": ["TELESCOPIC_INCREMENTAL", "NON_TELESCOPIC_ALL_UNITS_AT_SLAB_RATE", "FLAT_RATE_PER_KL"],
+      "note": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    "slabs": [
+      {
+        "slabId": "WTR_DOM_1",
+        "label": "Domestic slab 1",
+        "minKL": 0,
+        "maxKL": null,
+        "ratePerKL": null,
+        "rateStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+      },
+      {
+        "slabId": "WTR_DOM_2",
+        "label": "Domestic slab 2",
+        "minKL": null,
+        "maxKL": null,
+        "ratePerKL": null,
+        "rateStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+      }
+    ],
+    "slabBoundariesStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "sewerageCessPercent": {
+    "value": null,
+    "appliedOn": "water charges (UNVERIFIED_PLACEHOLDER — verify against official order)",
+    "valueStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "rebateRules": [
+    {
+      "schemeId": "FREE_20_KL",
+      "schemeName": "20 KL per month free-water scheme for eligible domestic consumers",
+      "eligibilityNotes": "Intended for eligible domestic connections with consumption within the free limit, subject to registration/linkage conditions such as consumer account (CAN) verification and meter status. Exact eligibility, document requirements, treatment above 20 KL, and whether sewerage cess still applies are UNVERIFIED_PLACEHOLDER — verify against official order.",
+      "freeLimitKL": 20,
+      "freeLimitStatus": "UNVERIFIED_PLACEHOLDER — verify against official order",
+      "treatmentAboveLimit": "UNVERIFIED_PLACEHOLDER — verify against official order",
+      "sourceName": "Telangana Government / HMWSSB scheme notification (to be confirmed)",
+      "sourceUrl": "",
+      "effectiveDate": null,
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    }
+  ],
+  "minimumCharges": {
+    "applicable": null,
+    "metered": {
+      "amount": null,
+      "basis": "per month",
+      "amountStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    "unmetered": {
+      "amount": null,
+      "basis": "per month or per connection",
+      "amountStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    }
+  },
+  "otherCharges": [
+    {
+      "chargeId": "METER_RENT",
+      "name": "Meter rent / service charge",
+      "amount": null,
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    },
+    {
+      "chargeId": "ARREARS_INTEREST",
+      "name": "Interest / penalty on arrears",
+      "amount": null,
+      "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+    }
+  ],
+  "fallbackNotes": {
+    "nonGhmcMunicipalities": "HMWSSB rules must not be applied to municipalities, municipal corporations or gram panchayats that run their own water supply. For those, the audit engine must show 'Municipal tariff not loaded' and perform only the meter-vs-bill, serial-mismatch and historical-anomaly checks that need no tariff. Tariff recalculation stays 'unconfirmed'. UNVERIFIED_PLACEHOLDER — verify against official order.",
+    "partialHmwssbAreas": "Some peri-urban areas around Hyderabad may be served by HMWSSB, a municipality, or a mix. Ask the user to confirm the water authority printed on the bill.",
+    "unknownAuthority": "If the water authority on the bill is not recognised, route to the controlled fallback and show the placeholder tag.",
+    "tag": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "grievanceRouting": {
+    "tier1": "HMWSSB customer care helpline (number to be confirmed)",
+    "tier1Status": "UNVERIFIED_PLACEHOLDER — verify against official order",
+    "tier2": "Written complaint to the Section/Divisional office with acknowledgement",
+    "tier3": "Neutral RTI request to PIO",
+    "verificationStatus": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  },
+  "controlledFallback": {
+    "behavior": "When any required rate or percentage is null, auditEngine marks the dependent check as 'unconfirmed', skips arithmetic on that component, and surfaces the placeholder tag in the UI and PDFs.",
+    "tag": "UNVERIFIED_PLACEHOLDER — verify against official order"
+  }
+}
