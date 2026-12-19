@@ -1,6 +1,18 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
+import "../sections/announcement-bar-and/style.css";
+import "../sections/demos-and-tutorials-that/style.css";
+import "../sections/how-agents-create-and-update/style.css";
+import "../sections/revenue-and-adoption/style.css";
+import "../sections/product-demo-formats/style.css";
+import "../sections/demo-creation-toolkit/style.css";
+import "../sections/integrations-and-ai/style.css";
+import "../sections/customer-testimonials/style.css";
+import "../sections/latest-blog-articles/style.css";
+import "../sections/footer/style.css";
+
 import ApplianceSliders from "../components/ApplianceSliders";
 import CameraScanner, {
   type AttachmentKind,
@@ -8,8 +20,18 @@ import CameraScanner, {
 } from "../components/CameraScanner";
 import EvidenceCard from "../components/EvidenceCard";
 import ExportModal from "../components/ExportModal";
-import PreLoginHeader from "../components/PreLoginHeader";
 import WaterfallChart from "../components/WaterfallChart";
+
+const AnnouncementBarAnd = dynamic(() => import("../sections/announcement-bar-and/App.jsx"), { ssr: false });
+const DemosAndTutorialsThat = dynamic(() => import("../sections/demos-and-tutorials-that/App.jsx"), { ssr: false });
+const HowAgentsCreateAndUpdate = dynamic(() => import("../sections/how-agents-create-and-update/App.jsx"), { ssr: false });
+const RevenueAndAdoption = dynamic(() => import("../sections/revenue-and-adoption/App.jsx"), { ssr: false });
+const ProductDemoFormats = dynamic(() => import("../sections/product-demo-formats/App.jsx"), { ssr: false });
+const DemoCreationToolkit = dynamic(() => import("../sections/demo-creation-toolkit/App.jsx"), { ssr: false });
+const IntegrationsAndAi = dynamic(() => import("../sections/integrations-and-ai/App.jsx"), { ssr: false });
+const CustomerTestimonials = dynamic(() => import("../sections/customer-testimonials/App.jsx"), { ssr: false });
+const LatestBlogArticles = dynamic(() => import("../sections/latest-blog-articles/App.jsx"), { ssr: false });
+const Footer = dynamic(() => import("../sections/footer/App.jsx"), { ssr: false });
 import { getStrings, type Lang } from "../lib/i18n";
 import { DEMO_SCENARIOS, type DemoScenario } from "../lib/syntheticGenerator";
 import type { UtilityKind } from "../lib/tariffs";
@@ -203,11 +225,31 @@ export default function HomePage() {
 
   const activeStep = report ? 3 : draftBill ? 2 : 1;
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-indigo-50/30 pb-16">
-      <PreLoginHeader lang={lang} onLangChange={handleLangSwitch} strings={strings} />
+  function scrollToAudit(targetTab: "demo" | "upload") {
+    setTab(targetTab);
+    document.getElementById("audit")?.scrollIntoView({ behavior: "smooth" });
+  }
 
-      <main className="mx-auto mt-6 max-w-6xl space-y-6 px-4 sm:px-6">
+  return (
+    <div id="top" className="min-h-screen bg-slate-50">
+      <div className="announcement-bar-and-root">
+        <AnnouncementBarAnd
+          lang={lang}
+          onLangChange={(l: Lang) => handleLangSwitch(l)}
+          onRunAudit={(t: "demo" | "upload") => scrollToAudit(t)}
+        />
+      </div>
+
+      <div className="demos-and-tutorials-that-root">
+        <DemosAndTutorialsThat
+          lang={lang}
+          onUploadClick={() => scrollToAudit("upload")}
+          onDemoClick={() => scrollToAudit("demo")}
+        />
+      </div>
+
+      <div className="audit-tool-root py-10">
+      <main id="audit" className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
         {/* Stepper */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-2xs">
           {[
@@ -563,6 +605,32 @@ export default function HomePage() {
           </div>
         )}
       </main>
+      </div>
+
+      <div className="how-agents-create-and-update-root">
+        <HowAgentsCreateAndUpdate lang={lang} />
+      </div>
+      <div className="revenue-and-adoption-root">
+        <RevenueAndAdoption lang={lang} />
+      </div>
+      <div className="product-demo-formats-root">
+        <ProductDemoFormats lang={lang} />
+      </div>
+      <div className="demo-creation-toolkit-root">
+        <DemoCreationToolkit lang={lang} />
+      </div>
+      <div className="integrations-and-ai-root">
+        <IntegrationsAndAi lang={lang} />
+      </div>
+      <div className="customer-testimonials-root">
+        <CustomerTestimonials lang={lang} />
+      </div>
+      <div className="latest-blog-articles-root">
+        <LatestBlogArticles lang={lang} />
+      </div>
+      <div className="footer-root">
+        <Footer lang={lang} onRunAudit={(t: "demo" | "upload") => scrollToAudit(t)} />
+      </div>
     </div>
   );
 }

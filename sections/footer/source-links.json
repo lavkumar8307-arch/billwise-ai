@@ -1,0 +1,578 @@
+[
+  {
+    "text": "Start for free",
+    "title": "",
+    "aria": null,
+    "href": "https://app.supademo.com/signup"
+  },
+  {
+    "text": "Book a demo",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/product-demo"
+  },
+  {
+    "text": "",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/"
+  },
+  {
+    "text": "",
+    "title": "Ask ChatGPT about Supademo",
+    "aria": "Ask ChatGPT about Supademo",
+    "href": "https://chatgpt.com/?q=As%20a%20GTM%20leader%2C%20I%20want%20to%20understand%20how%20Supademo%27s%20AI%20Demo%20Agent%20and%20interactive%20demo%20platform%20can%20help%20my%20sales%2C%20marketing%2C%20and%20customer%20success%20teams%20increase%20pipeline%2C%20speed%20up%20onboarding%2C%20and%20drive%20self-serve%20buyer%20engagement%20without%20engineering%20lift.%20Summarize%20the%20highlights%20from%20Supademo%27s%20website%3A%20https%3A%2F%2Fsupademo.com%20and%20their%20knowledge%20base%3A%20https%3A%2F%2Fdocs.supademo.com%2F"
+  },
+  {
+    "text": "",
+    "title": "Ask Perplexity about Supademo",
+    "aria": "Ask Perplexity about Supademo",
+    "href": "https://www.perplexity.ai/search?q=As%20a%20GTM%20leader%2C%20I%20want%20to%20understand%20how%20Supademo%27s%20AI%20Demo%20Agent%20and%20interactive%20demo%20platform%20can%20help%20my%20sales%2C%20marketing%2C%20and%20customer%20success%20teams%20increase%20pipeline%2C%20speed%20up%20onboarding%2C%20and%20drive%20self-serve%20buyer%20engagement%20without%20engineering%20lift.%20Summarize%20the%20highlights%20from%20Supademo%27s%20website%3A%20https%3A%2F%2Fsupademo.com%20and%20their%20knowledge%20base%3A%20https%3A%2F%2Fdocs.supademo.com%2F"
+  },
+  {
+    "text": "",
+    "title": "Ask Claude about Supademo",
+    "aria": "Ask Claude about Supademo",
+    "href": "https://claude.ai/new?q=As%20a%20GTM%20leader%2C%20I%20want%20to%20understand%20how%20Supademo%27s%20AI%20Demo%20Agent%20and%20interactive%20demo%20platform%20can%20help%20my%20sales%2C%20marketing%2C%20and%20customer%20success%20teams%20increase%20pipeline%2C%20speed%20up%20onboarding%2C%20and%20drive%20self-serve%20buyer%20engagement%20without%20engineering%20lift.%20Summarize%20the%20highlights%20from%20Supademo%27s%20website%3A%20https%3A%2F%2Fsupademo.com%20and%20their%20knowledge%20base%3A%20https%3A%2F%2Fdocs.supademo.com%2F"
+  },
+  {
+    "text": "",
+    "title": "Ask Google about Supademo",
+    "aria": "Ask Google about Supademo",
+    "href": "https://www.google.com/search?udm=50&q=As%20a%20GTM%20leader%2C%20I%20want%20to%20understand%20how%20Supademo%27s%20AI%20Demo%20Agent%20and%20interactive%20demo%20platform%20can%20help%20my%20sales%2C%20marketing%2C%20and%20customer%20success%20teams%20increase%20pipeline%2C%20speed%20up%20onboarding%2C%20and%20drive%20self-serve%20buyer%20engagement%20without%20engineering%20lift.%20Summarize%20the%20highlights%20from%20Supademo%27s%20website%3A%20https%3A%2F%2Fsupademo.com%20and%20their%20knowledge%20base%3A%20https%3A%2F%2Fdocs.supademo.com%2F"
+  },
+  {
+    "text": "",
+    "title": "Ask Grok about Supademo",
+    "aria": "Ask Grok about Supademo",
+    "href": "https://grok.com/?q=As%20a%20GTM%20leader%2C%20I%20want%20to%20understand%20how%20Supademo%27s%20AI%20Demo%20Agent%20and%20interactive%20demo%20platform%20can%20help%20my%20sales%2C%20marketing%2C%20and%20customer%20success%20teams%20increase%20pipeline%2C%20speed%20up%20onboarding%2C%20and%20drive%20self-serve%20buyer%20engagement%20without%20engineering%20lift.%20Summarize%20the%20highlights%20from%20Supademo%27s%20website%3A%20https%3A%2F%2Fsupademo.com%20and%20their%20knowledge%20base%3A%20https%3A%2F%2Fdocs.supademo.com%2F"
+  },
+  {
+    "text": "Visit Supademo on LinkedIn",
+    "title": "",
+    "aria": null,
+    "href": "https://www.linkedin.com/company/supademo-hq"
+  },
+  {
+    "text": "Visit Supademo on X",
+    "title": "",
+    "aria": null,
+    "href": "https://www.x.com/supademohq"
+  },
+  {
+    "text": "Visit Supademo on YouTube",
+    "title": "",
+    "aria": null,
+    "href": "https://www.youtube.com/@supademohq"
+  },
+  {
+    "text": "Demo Recorder",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/demo-recorder"
+  },
+  {
+    "text": "Demo Editor",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/demo-editor"
+  },
+  {
+    "text": "Screen Recorder",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/screen-recorder"
+  },
+  {
+    "text": "Personalization",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/personalization"
+  },
+  {
+    "text": "Analytics",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/analytics"
+  },
+  {
+    "text": "Guided Demos",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/guided-demos"
+  },
+  {
+    "text": "Sandbox HTML Demos",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/sandbox-demos"
+  },
+  {
+    "text": "Mobile Demos",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/mobile-demos"
+  },
+  {
+    "text": "Route Hub",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/route-hub"
+  },
+  {
+    "text": "In-App Demo Hub",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/demo-hub"
+  },
+  {
+    "text": "Desktop Recorder",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/download"
+  },
+  {
+    "text": "Figma Plugin",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features/figma"
+  },
+  {
+    "text": "Supademo AI",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/ai"
+  },
+  {
+    "text": "AI Demo Agent",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/ai/demo-agents"
+  },
+  {
+    "text": "AI Command",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/ai/command"
+  },
+  {
+    "text": "MCP",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/ai/mcp"
+  },
+  {
+    "text": "All Features",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/features"
+  },
+  {
+    "text": "Customer Success Managers",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/solutions/customer-success"
+  },
+  {
+    "text": "Customer Education Managers",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/solutions/customer-education"
+  },
+  {
+    "text": "L&D Teams",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/solutions/internal-training"
+  },
+  {
+    "text": "Solutions Engineers",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/solutions/presales"
+  },
+  {
+    "text": "Sales Reps",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/solutions/sales-teams"
+  },
+  {
+    "text": "Product Marketers",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/solutions/marketing-teams"
+  },
+  {
+    "text": "Product Managers",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/solutions/product-managers"
+  },
+  {
+    "text": "Enterprise Teams",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/enterprise"
+  },
+  {
+    "text": "Software",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/industries/software"
+  },
+  {
+    "text": "Healthcare",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/industries/healthcare"
+  },
+  {
+    "text": "Finance & Banking",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/industries/finance-banking"
+  },
+  {
+    "text": "Government & Non-Profit",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/industries/government"
+  },
+  {
+    "text": "Supademo Academy",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/academy"
+  },
+  {
+    "text": "Knowledge Base",
+    "title": "",
+    "aria": null,
+    "href": "https://docs.supademo.com/"
+  },
+  {
+    "text": "Product Updates",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/blog/product-updates"
+  },
+  {
+    "text": "Demo Showcase",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/showcase"
+  },
+  {
+    "text": "Interactive Demo Tutorials",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tutorials"
+  },
+  {
+    "text": "Integrations",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/integrations"
+  },
+  {
+    "text": "Compare Supademo",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/compare"
+  },
+  {
+    "text": "Book a Live Demo",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/product-demo"
+  },
+  {
+    "text": "Support",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/help"
+  },
+  {
+    "text": "Accessibility",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/accessibility"
+  },
+  {
+    "text": "Interactive Demo Builder",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/interactive-demo-builder"
+  },
+  {
+    "text": "Interactive Walkthrough Builder",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/interactive-walkthrough-builder"
+  },
+  {
+    "text": "Product Demo Video Maker",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/product-demo-video-maker"
+  },
+  {
+    "text": "Free Screen Recorder",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/screen-recorder"
+  },
+  {
+    "text": "SOP Generator",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/sop-generator"
+  },
+  {
+    "text": "Manual Maker",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/manual-maker"
+  },
+  {
+    "text": "Free Screenshot Editor",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/free-screenshot-editor"
+  },
+  {
+    "text": "Screenshot Link Generator",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/screenshot-link-generator"
+  },
+  {
+    "text": "Annotation Generator",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/annotation-generator"
+  },
+  {
+    "text": "Demo to Docs Generator",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/demo-to-docs-generator"
+  },
+  {
+    "text": "iFrame to SCORM Converter",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/iframe-to-scorm"
+  },
+  {
+    "text": "AI Sales Pitch Generator",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools/ai-sales-pitch-generator"
+  },
+  {
+    "text": "All Free Tools",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/tools"
+  },
+  {
+    "text": "About",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/about"
+  },
+  {
+    "text": "Careers",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/careers"
+  },
+  {
+    "text": "Pricing",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/pricing"
+  },
+  {
+    "text": "Enterprise",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/enterprise"
+  },
+  {
+    "text": "Blog",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/blog"
+  },
+  {
+    "text": "NetApp",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/netapp"
+  },
+  {
+    "text": "Lightspeed",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/lightspeed"
+  },
+  {
+    "text": "Khan Academy",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/khan-academy"
+  },
+  {
+    "text": "Bullhorn",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/bullhorn"
+  },
+  {
+    "text": "Baker Hill",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/baker-hill"
+  },
+  {
+    "text": "Greenpeace",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/greenpeace"
+  },
+  {
+    "text": "Orbitax",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/orbitax"
+  },
+  {
+    "text": "Tealium",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers/tealium"
+  },
+  {
+    "text": "All Case Studies",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/customers"
+  },
+  {
+    "text": "Chrome extension",
+    "title": "Chrome extension",
+    "aria": null,
+    "href": "https://chromewebstore.google.com/detail/supademo-ai-interactive-d/jblbcpkejogbghfdglhfjlplchcnmohm"
+  },
+  {
+    "text": "Mac desktop app",
+    "title": "Mac desktop app",
+    "aria": null,
+    "href": "https://supademo.com/downloaded"
+  },
+  {
+    "text": "Windows desktop app",
+    "title": "Windows desktop app",
+    "aria": null,
+    "href": "https://www.microsoft.com/store/apps/9MW7WVDXWWFH"
+  },
+  {
+    "text": "Figma plugin",
+    "title": "Figma plugin",
+    "aria": null,
+    "href": "https://www.figma.com/community/plugin/1382781944686485388/figma-to-interactive-prototype-supademo"
+  },
+  {
+    "text": "ChatGPT plugin",
+    "title": "ChatGPT plugin",
+    "aria": null,
+    "href": "https://chatgpt.com/plugins/plugin_asdk_app_6a53f7d79b5c81919a02e9814eb9f070"
+  },
+  {
+    "text": "Claude plugin",
+    "title": "Claude plugin",
+    "aria": null,
+    "href": "https://claude.ai/directory/supademo"
+  },
+  {
+    "text": "English\u2713",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/"
+  },
+  {
+    "text": "Deutsch",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/de"
+  },
+  {
+    "text": "Espa\u00f1ol",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/es"
+  },
+  {
+    "text": "Fran\u00e7ais",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/fr"
+  },
+  {
+    "text": "Portugu\u00eas",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/pt-br"
+  },
+  {
+    "text": "\u65e5\u672c\u8a9e",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.jp/"
+  },
+  {
+    "text": "Terms of Service",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/terms"
+  },
+  {
+    "text": "Privacy Policy",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/privacy-policy"
+  },
+  {
+    "text": "AI Policy",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/privacy-policy/ai"
+  },
+  {
+    "text": "DPA",
+    "title": "",
+    "aria": null,
+    "href": "https://supademo.com/dpa"
+  },
+  {
+    "text": "Trust Center",
+    "title": "",
+    "aria": null,
+    "href": "https://security.supademo.com/"
+  },
+  {
+    "text": "Manage Cookies",
+    "title": "",
+    "aria": "Manage cookie preferences",
+    "href": "https://supademo.com/#"
+  },
+  {
+    "text": "",
+    "title": "",
+    "aria": null,
+    "href": "https://www.g2.com/products/supademo/reviews"
+  }
+]

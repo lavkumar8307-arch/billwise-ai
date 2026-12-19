@@ -1,0 +1,185 @@
+@keyframes demo-creation-toolkit-ping { 
+  75%, 100% { opacity: 0; transform: scale(2); }
+}
+@keyframes demo-creation-toolkit-cursor { 
+  0%, 10% { opacity: 0; transform: translate(64px, 34px); }
+  18% { opacity: 1; transform: translate(64px, 34px); }
+  44% { transform: translate(0px) scale(1); }
+  50% { transform: translate(0px) scale(0.82); }
+  56%, 86% { opacity: 1; transform: translate(0px) scale(1); }
+  96%, 100% { opacity: 0; transform: translate(0px); }
+}
+@keyframes demo-creation-toolkit-rec { 
+  50% { opacity: 0.25; }
+}
+@keyframes demo-creation-toolkit-tick { 
+  100% { transform: translateY(-100%); }
+}
+@keyframes demo-creation-toolkit-level { 
+  0% { transform: scaleY(0.35); }
+  100% { transform: scaleY(1); }
+}
+@keyframes demo-creation-toolkit-cam { 
+  0%, 18% { width: 40px; height: 50px; }
+  52%, 86% { width: 68px; height: 85px; }
+  96%, 100% { width: 40px; height: 50px; }
+}
+@keyframes demo-creation-toolkit-camCursor { 
+  0%, 8% { opacity: 0; transform: translate(12px, 12px); }
+  15% { opacity: 1; transform: translate(0px) scale(1); }
+  19%, 52% { opacity: 1; transform: translate(0px) scale(0.85); }
+  56% { opacity: 1; transform: translate(0px) scale(1); }
+  64%, 100% { opacity: 0; transform: translate(0px); }
+}
+@keyframes demo-creation-toolkit-camTip { 
+  0%, 17% { opacity: 0; }
+  22%, 54% { opacity: 1; }
+  60%, 100% { opacity: 0; }
+}
+@keyframes demo-creation-toolkit-done1 { 
+  0%, 8% { opacity: 0; transform: scale(0.6); }
+  14%, 88% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes demo-creation-toolkit-done2 { 
+  0%, 24% { opacity: 0; transform: scale(0.6); }
+  30%, 88% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes demo-creation-toolkit-done3 { 
+  0%, 40% { opacity: 0; transform: scale(0.6); }
+  46%, 88% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes demo-creation-toolkit-agentChat { 
+  0%, 32.5% { opacity: 1; }
+  35.8%, 91.7% { opacity: 0; }
+  95.8%, 100% { opacity: 1; }
+}
+@keyframes demo-creation-toolkit-agentPlayer { 
+  0%, 32.5% { opacity: 0; }
+  35.8%, 91.7% { opacity: 1; }
+  95.8%, 100% { opacity: 0; }
+}
+@keyframes demo-creation-toolkit-agentThinking { 
+  0%, 11.7% { opacity: 1; }
+  13.3%, 60% { opacity: 0; }
+  61%, 100% { opacity: 1; }
+}
+@keyframes demo-creation-toolkit-agentAnswer { 
+  0%, 12.5% { opacity: 0; transform: translateY(6px); }
+  15%, 60% { opacity: 1; transform: translateY(0px); }
+  61%, 100% { opacity: 0; transform: translateY(6px); }
+}
+@keyframes demo-creation-toolkit-agentCard { 
+  0%, 28.3% { transform: scale(1); }
+  29.6% { transform: scale(0.97); }
+  30.8%, 100% { transform: scale(1); }
+}
+@keyframes demo-creation-toolkit-agentPointer { 
+  0%, 18% { opacity: 0; transform: translate(200px, 110px); }
+  20% { opacity: 1; transform: translate(200px, 110px); }
+  27.5%, 38.3% { transform: translate(98px, 90.5px); }
+  46.7%, 58.3% { transform: translate(152px, 58.5px); }
+  66.7%, 75% { opacity: 1; transform: translate(148px, 88.5px); }
+  81.7%, 100% { opacity: 0; transform: translate(172px, 108px); }
+}
+@keyframes demo-creation-toolkit-agentPress { 
+  0%, 28.3% { transform: scale(1); }
+  29.6% { transform: scale(0.82); }
+  30.8%, 50% { transform: scale(1); }
+  51.25% { transform: scale(0.82); }
+  52.5%, 70% { transform: scale(1); }
+  71.25% { transform: scale(0.82); }
+  72.5%, 100% { transform: scale(1); }
+}
+@keyframes demo-creation-toolkit-agentStep1 { 
+  0%, 38.3% { opacity: 0; }
+  40.8%, 51.25% { opacity: 1; }
+  53.3%, 100% { opacity: 0; }
+}
+@keyframes demo-creation-toolkit-agentDialog { 
+  0%, 52.5% { opacity: 0; }
+  55%, 72.5% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+@keyframes demo-creation-toolkit-agentStep2 { 
+  0%, 56.7% { opacity: 0; }
+  59%, 71.25% { opacity: 1; }
+  73.3%, 100% { opacity: 0; }
+}
+@keyframes demo-creation-toolkit-agentToast { 
+  0%, 74% { opacity: 0; transform: translateY(4px); }
+  77%, 100% { opacity: 1; transform: translateY(0px); }
+}
+@keyframes demo-creation-toolkit-dot { 
+  0%, 100% { opacity: 0.35; transform: translateY(0px); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}
+
+.demo-creation-toolkit-root { isolation: isolate; }
+
+:where(.demo-creation-toolkit-root) :where(ol, ul) { list-style: revert; margin: revert; padding: revert; }
+
+@scope (.demo-creation-toolkit-root) {
+.beacon { width: 20px; height: 20px; position: absolute; }
+.beacon::before { content: ""; background: var(--beacon,#4f46e5); opacity: 0.5; border-radius: 9999px; width: 32px; height: 32px; animation: 1s cubic-bezier(0, 0, 0.2, 1) 0s infinite normal none running demo-creation-toolkit-ping; position: absolute; top: -6px; left: -6px; }
+.beacon::after { content: ""; background: var(--beacon,#4f46e5); border-radius: 9999px; position: absolute; inset: 0px; }
+
+.demo-creation-toolkit-cursor { filter: drop-shadow(rgba(0, 0, 0, 0.3) 0px 2px 3px); width: 18px; height: 18px; animation: 5s cubic-bezier(0.5, 0, 0.2, 1) 0s infinite normal both running demo-creation-toolkit-cursor; position: absolute; }
+
+.demo-creation-toolkit-rec { animation: 1.2s step-end 0s infinite normal none running demo-creation-toolkit-rec; }
+
+.digit { vertical-align: top; height: 1.25em; line-height: 1.25em; display: inline-block; overflow: hidden; }
+.digit::before { content: "0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9"; white-space: pre; animation: 10s steps(10) 0s infinite normal none running demo-creation-toolkit-tick; display: block; }
+
+.demo-creation-toolkit-level { transform-origin: center bottom; animation: 0.8s ease-in-out 0s infinite alternate both running demo-creation-toolkit-level; }
+
+.demo-creation-toolkit-cam { width: 40px; height: 50px; animation: 6s cubic-bezier(0.5, 0, 0.2, 1) 0s infinite normal both running demo-creation-toolkit-cam; }
+
+.demo-creation-toolkit-camCursor { transform-origin: 2px 1px; filter: drop-shadow(rgba(0, 0, 0, 0.3) 0px 2px 3px); width: 16px; height: 16px; animation: 6s ease 0s infinite normal both running demo-creation-toolkit-camCursor; position: absolute; top: 9px; left: calc(100% - 12px); }
+
+.demo-creation-toolkit-camTip { animation: 6s ease 0s infinite normal both running demo-creation-toolkit-camTip; }
+
+.demo-creation-toolkit-done1 { animation: 6s ease-out 0s infinite normal both running demo-creation-toolkit-done1; }
+.demo-creation-toolkit-done2 { animation: 6s ease-out 0s infinite normal both running demo-creation-toolkit-done2; }
+.demo-creation-toolkit-done3 { animation: 6s ease-out 0s infinite normal both running demo-creation-toolkit-done3; }
+
+
+
+.demo-creation-toolkit-agentChat { animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentChat; }
+
+.demo-creation-toolkit-agentPlayer { animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentPlayer; }
+
+.demo-creation-toolkit-agentThinking { animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentThinking; }
+
+.demo-creation-toolkit-agentAnswer { animation: 12s ease-out 0s infinite normal both running demo-creation-toolkit-agentAnswer; }
+
+.demo-creation-toolkit-agentCard { animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentCard; }
+
+.demo-creation-toolkit-agentPointer { animation: 12s cubic-bezier(0.5, 0, 0.2, 1) 0s infinite normal both running demo-creation-toolkit-agentPointer; position: absolute; top: 0px; left: 0px; }
+
+.demo-creation-toolkit-agentPointer svg { transform-origin: 2px 1px; filter: drop-shadow(rgba(0, 0, 0, 0.3) 0px 2px 3px); width: 18px; height: 18px; animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentPress; display: block; }
+
+.demo-creation-toolkit-agentStep1 { animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentStep1; }
+
+.demo-creation-toolkit-agentDialog { animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentDialog; }
+
+.demo-creation-toolkit-agentStep2 { animation: 12s ease 0s infinite normal both running demo-creation-toolkit-agentStep2; }
+
+.demo-creation-toolkit-agentToast { animation: 12s ease-out 0s infinite normal both running demo-creation-toolkit-agentToast; }
+
+.dots { gap: 3px; display: inline-flex; }
+.dots i { background: rgb(164, 167, 174); border-radius: 9999px; width: 4px; height: 4px; animation: 0.9s ease-in-out 0s infinite normal both running demo-creation-toolkit-dot; }
+.dots i:nth-child(2) { animation-delay: 0.25s; }
+.dots i:nth-child(3) { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beacon::before, .demo-creation-toolkit-rec, .digit::before, .demo-creation-toolkit-level, .dots i { animation: auto ease 0s 1 normal none running none; }
+  .demo-creation-toolkit-cursor, .demo-creation-toolkit-done1, .demo-creation-toolkit-done2, .demo-creation-toolkit-done3, .demo-creation-toolkit-agentChat, .demo-creation-toolkit-agentAnswer, .demo-creation-toolkit-agentCard { opacity: 1; animation: auto ease 0s 1 normal none running none; transform: none; }
+  .demo-creation-toolkit-agentThinking, .demo-creation-toolkit-agentPlayer, .demo-creation-toolkit-agentPointer { opacity: 0; animation: auto ease 0s 1 normal none running none; }
+  .demo-creation-toolkit-cam { width: 68px; height: 85px; animation: auto ease 0s 1 normal none running none; }
+  .demo-creation-toolkit-camCursor, .demo-creation-toolkit-camTip { opacity: 0; animation: auto ease 0s 1 normal none running none; }
+}
+
+}
