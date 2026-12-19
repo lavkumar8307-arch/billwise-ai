@@ -21,10 +21,7 @@ export default function ApplianceSliders({
   const [geyserHours, setGeyserHours] = useState(0);
   const [extraGuests, setExtraGuests] = useState(0);
 
-  // Simple transparent monthly estimates:
-  // 1.5T AC ~1.5 kWh/hr * 30 days = 45 kWh per daily hr
-  // Geyser ~2.0 kWh/hr * 30 days = 60 kWh per daily hr
-  // Water: ~4 KL/month per additional person or heavy pump/garden use
+  const unitLabel = utilityType === "electricity" ? "kWh" : "KL";
   const estimatedExtraUnits =
     utilityType === "electricity"
       ? acHours * 45 + geyserHours * 60 + extraGuests * 15
@@ -33,16 +30,38 @@ export default function ApplianceSliders({
   const delta =
     previousAvgUnits !== null ? Math.round(billedUnits - previousAvgUnits) : null;
 
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <h3 className="text-sm font-bold text-slate-900">{strings.applianceTitle}</h3>
-      <p className="mt-1 text-xs text-slate-500">{strings.applianceSub}</p>
+  const explainedPct =
+    delta !== null && delta > 0
+      ? Math.min(100, Math.round((estimatedExtraUnits / delta) * 100))
+      : null;
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="flex justify-between text-xs font-medium text-slate-700">
-            <span>{utilityType === "electricity" ? "AC Usage (hrs/day)" : "Garden / Tanker Wash"}</span>
-            <span>{acHours}</span>
+          <h3 className="text-sm font-bold text-slate-900">{strings.applianceTitle}</h3>
+          <p className="mt-0.5 text-xs text-slate-500">{strings.applianceSub}</p>
+        </div>
+        {explainedPct !== null && (
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-bold ${
+              explainedPct >= 75
+                ? "bg-emerald-50 text-emerald-700"
+                : "bg-amber-50 text-amber-800"
+            }`}
+          >
+            Explains ~{explainedPct}% of increase
+          </span>
+        )}
+      </div>
+
+      <div className="mt-5 grid gap-5 sm:grid-cols-3">
+        <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+          <div className="flex justify-between text-xs font-semibold text-slate-700">
+            <span>
+              {utilityType === "electricity" ? "AC Usage (hrs/day)" : "Garden / Wash"}
+            </span>
+            <span className="text-indigo-700">{acHours}</span>
           </div>
           <input
             type="range"
@@ -50,15 +69,15 @@ export default function ApplianceSliders({
             max={12}
             value={acHours}
             onChange={(e) => setAcHours(Number(e.target.value))}
-            className="mt-1 w-full accent-indigo-600"
+            className="mt-2.5 w-full accent-indigo-600"
           />
         </div>
 
         {utilityType === "electricity" && (
-          <div>
-            <div className="flex justify-between text-xs font-medium text-slate-700">
+          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+            <div className="flex justify-between text-xs font-semibold text-slate-700">
               <span>Geyser / Heater (hrs/day)</span>
-              <span>{geyserHours}</span>
+              <span className="text-indigo-700">{geyserHours}</span>
             </div>
             <input
               type="range"
@@ -66,15 +85,15 @@ export default function ApplianceSliders({
               max={6}
               value={geyserHours}
               onChange={(e) => setGeyserHours(Number(e.target.value))}
-              className="mt-1 w-full accent-indigo-600"
+              className="mt-2.5 w-full accent-indigo-600"
             />
           </div>
         )}
 
-        <div>
-          <div className="flex justify-between text-xs font-medium text-slate-700">
+        <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+          <div className="flex justify-between text-xs font-semibold text-slate-700">
             <span>Additional Household Members</span>
-            <span>{extraGuests}</span>
+            <span className="text-indigo-700">{extraGuests}</span>
           </div>
           <input
             type="range"
@@ -82,24 +101,24 @@ export default function ApplianceSliders({
             max={6}
             value={extraGuests}
             onChange={(e) => setExtraGuests(Number(e.target.value))}
-            className="mt-1 w-full accent-indigo-600"
+            className="mt-2.5 w-full accent-indigo-600"
           />
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-4 py-3 text-xs">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-xs">
         <span className="text-slate-700">
           Estimated appliance/seasonal addition:{" "}
           <strong className="text-indigo-700">
-            +{estimatedExtraUnits} {utilityType === "electricity" ? "kWh" : "KL"}
+            +{estimatedExtraUnits} {unitLabel}
           </strong>
         </span>
         {delta !== null && (
-          <span className="text-slate-600">
+          <span className="text-slate-700">
             Observed increase vs prior average:{" "}
-            <strong>
+            <strong className="text-slate-900">
               {delta >= 0 ? "+" : ""}
-              {delta} {utilityType === "electricity" ? "kWh" : "KL"}
+              {delta} {unitLabel}
             </strong>
           </span>
         )}

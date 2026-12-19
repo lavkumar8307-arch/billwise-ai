@@ -37,6 +37,12 @@ interface ApiErrorResponse {
   error?: { message?: string; details?: string[] };
 }
 
+function presetBadgeClass(badge: string): string {
+  if (badge === "Billing Error") return "bg-rose-100 text-rose-800 border-rose-200";
+  if (badge === "Consumer Protection") return "bg-sky-100 text-sky-800 border-sky-200";
+  return "bg-indigo-100 text-indigo-800 border-indigo-200";
+}
+
 export default function HomePage() {
   const [lang, setLang] = useState<Lang>("en");
   const strings = getStrings(lang);
@@ -186,35 +192,76 @@ export default function HomePage() {
         normalizedInput.previousBills.length
       : null;
 
+  const activeStep = audit ? 3 : pendingDraft ? 2 : 1;
+
   return (
-    <div className="min-h-screen bg-slate-50 pb-16">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-indigo-50/30 pb-16">
       <PreLoginHeader lang={lang} onLangChange={handleLangSwitch} strings={strings} />
 
       <main className="mx-auto mt-6 max-w-6xl space-y-6 px-4 sm:px-6">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
-            <button
-              type="button"
-              onClick={() => setTab("demo")}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                tab === "demo"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              {strings.demoTab}
-            </button>
-            <button
-              type="button"
-              onClick={() => setTab("upload")}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                tab === "upload"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              {strings.uploadTab}
-            </button>
+        {/* Stepper */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-2xs">
+          {[
+            { num: 1, label: "1. Select Demo or Scan Bill" },
+            { num: 2, label: "2. Verify Extracted Values" },
+            { num: 3, label: "3. Audit Report & Complaint" },
+          ].map((s) => (
+            <div key={s.num} className="flex items-center gap-2 text-xs">
+              <span
+                className={`flex h-6 w-6 items-center justify-center rounded-full font-bold ${
+                  activeStep >= s.num
+                    ? "bg-indigo-600 text-white"
+                    : "bg-slate-100 text-slate-500"
+                }`}
+              >
+                {s.num}
+              </span>
+              <span
+                className={
+                  activeStep >= s.num
+                    ? "font-semibold text-slate-900"
+                    : "font-medium text-slate-400"
+                }
+              >
+                {s.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Input Section */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setTab("demo")}
+                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  tab === "demo"
+                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/20"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                {strings.demoTab}
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab("upload")}
+                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                  tab === "upload"
+                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/20"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                {strings.uploadTab}
+              </button>
+            </div>
+            {loading && (
+              <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                <span className="h-2 w-2 animate-ping rounded-full bg-indigo-600" />
+                {strings.auditingBtn}
+              </span>
+            )}
           </div>
 
           {tab === "demo" ? (
@@ -222,35 +269,51 @@ export default function HomePage() {
               <p className="text-xs font-medium text-slate-600">
                 {strings.selectPresetLabel}
               </p>
-              <div className="grid gap-3 md:grid-cols-3">
-                {SYNTHETIC_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    disabled={loading}
-                    onClick={() => runSyntheticAudit(preset.id)}
-                    className={`flex flex-col justify-between rounded-xl border p-4 text-left transition ${
-                      selectedPresetId === preset.id && audit
-                        ? "border-indigo-500 bg-indigo-50/50 ring-1 ring-indigo-500"
-                        : "border-slate-200 bg-slate-50 hover:border-indigo-300 hover:bg-white"
-                    }`}
-                  >
-                    <div>
-                      <span className="inline-block rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800">
-                        {preset.badge}
+              <div className="grid gap-4 md:grid-cols-3">
+                {SYNTHETIC_PRESETS.map((preset) => {
+                  const isSelected = selectedPresetId === preset.id && Boolean(audit);
+                  const unitSuffix = preset.input.utilityType === "electricity" ? "kWh" : "KL";
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      disabled={loading}
+                      onClick={() => runSyntheticAudit(preset.id)}
+                      className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
+                        isSelected
+                          ? "border-indigo-500 bg-indigo-50/40 ring-2 ring-indigo-500/30"
+                          : "border-slate-200 bg-slate-50/60 hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white hover:shadow-sm"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${presetBadgeClass(
+                              preset.badge
+                            )}`}
+                          >
+                            {preset.badge}
+                          </span>
+                          <span className="text-[11px] font-bold text-slate-500">
+                            {preset.input.billedUnits} {unitSuffix} • ₹
+                            {preset.input.billedAmount.toLocaleString("en-IN")}
+                          </span>
+                        </div>
+                        <h3 className="mt-2.5 text-sm font-bold text-slate-900">
+                          {preset.title}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                          {preset.description}
+                        </p>
+                      </div>
+                      <span className="mt-4 inline-flex items-center text-xs font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform">
+                        {loading && selectedPresetId === preset.id
+                          ? strings.auditingBtn
+                          : `${strings.runAuditBtn} →`}
                       </span>
-                      <h3 className="mt-2 text-sm font-bold text-slate-900">
-                        {preset.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-600">{preset.description}</p>
-                    </div>
-                    <span className="mt-3 text-xs font-semibold text-indigo-600">
-                      {loading && selectedPresetId === preset.id
-                        ? strings.auditingBtn
-                        : `${strings.runAuditBtn} →`}
-                    </span>
-                  </button>
-                ))}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           ) : (
@@ -263,7 +326,7 @@ export default function HomePage() {
                   <select
                     value={utilityType}
                     onChange={(e) => setUtilityType(e.target.value as UtilityType)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium focus:border-indigo-500 focus:outline-none"
                   >
                     <option value="electricity">{strings.utilityElectricity}</option>
                     <option value="water">{strings.utilityWater}</option>
@@ -277,7 +340,7 @@ export default function HomePage() {
                     type="text"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:border-indigo-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -288,7 +351,7 @@ export default function HomePage() {
                     type="text"
                     value={pinCode}
                     onChange={(e) => setPinCode(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:border-indigo-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -304,7 +367,7 @@ export default function HomePage() {
                   type="button"
                   disabled={loading}
                   onClick={runUploadAudit}
-                  className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60"
+                  className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-500 disabled:opacity-60"
                 >
                   {loading ? strings.auditingBtn : strings.runAuditBtn}
                 </button>
@@ -320,7 +383,7 @@ export default function HomePage() {
         </section>
 
         {pendingDraft && (
-          <section className="rounded-2xl border border-amber-300 bg-amber-50/70 p-5">
+          <section className="rounded-2xl border border-amber-300 bg-amber-50/80 p-6 shadow-xs">
             <h2 className="text-base font-bold text-slate-900">
               {strings.confirmHeading}
             </h2>
@@ -333,7 +396,7 @@ export default function HomePage() {
               </ul>
             )}
             {lowFields.length > 0 && (
-              <p className="mt-2 text-xs text-amber-800">
+              <p className="mt-2 text-xs font-medium text-amber-800">
                 Low-confidence fields: {lowFields.join(", ")}
               </p>
             )}
@@ -374,7 +437,7 @@ export default function HomePage() {
                           updateDraftField(f.key, v);
                         }
                       }}
-                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium"
                     />
                   </div>
                 );

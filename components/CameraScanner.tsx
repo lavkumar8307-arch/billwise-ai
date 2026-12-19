@@ -18,10 +18,32 @@ interface CameraScannerProps {
   onChange: (kind: AttachmentKind, file: UploadedAttachment | null) => void;
 }
 
-const SLOTS: { kind: AttachmentKind; labelKey: keyof UiStrings; accept: string }[] = [
-  { kind: "bill", labelKey: "uploadBillLabel", accept: "image/*,application/pdf" },
-  { kind: "meter", labelKey: "uploadMeterLabel", accept: "image/*" },
-  { kind: "prior_bill", labelKey: "uploadPriorLabel", accept: "image/*,application/pdf" },
+const SLOTS: {
+  kind: AttachmentKind;
+  labelKey: keyof UiStrings;
+  hint: string;
+  required?: boolean;
+  accept: string;
+}[] = [
+  {
+    kind: "bill",
+    labelKey: "uploadBillLabel",
+    hint: "PDF, JPG or PNG of your latest bill",
+    required: true,
+    accept: "image/*,application/pdf",
+  },
+  {
+    kind: "meter",
+    labelKey: "uploadMeterLabel",
+    hint: "Clear photo showing meter digits & serial",
+    accept: "image/*",
+  },
+  {
+    kind: "prior_bill",
+    labelKey: "uploadPriorLabel",
+    hint: "Last month's bill for spike comparison",
+    accept: "image/*,application/pdf",
+  },
 ];
 
 function fileToBase64(file: File): Promise<string> {
@@ -106,25 +128,65 @@ export default function CameraScanner({
 
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3.5 sm:grid-cols-3">
         {SLOTS.map((slot) => {
           const current = attachments[slot.kind];
+          const isImage = current?.mimeType.startsWith("image/");
           return (
             <div
               key={slot.kind}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-3"
+              className={`flex flex-col justify-between rounded-2xl border-2 border-dashed p-4 transition-all ${
+                current
+                  ? "border-emerald-300 bg-emerald-50/40"
+                  : "border-slate-200 bg-slate-50/70 hover:border-indigo-300 hover:bg-indigo-50/20"
+              }`}
             >
               <div>
-                <p className="text-xs font-semibold text-slate-800">
-                  {strings[slot.labelKey]}
-                </p>
-                <p className="mt-1 truncate text-xs text-slate-500">
-                  {current ? current.fileName : strings.noFileSelected}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold text-slate-800">
+                    {strings[slot.labelKey]}
+                  </p>
+                  {slot.required && (
+                    <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                      Required
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 text-[11px] text-slate-500">{slot.hint}</p>
+
+                {current ? (
+                  <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-white p-2">
+                    {isImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={`data:${current.mimeType};base64,${current.base64Data}`}
+                        alt={current.fileName}
+                        className="h-10 w-10 rounded-lg object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-100 text-[10px] font-bold text-rose-700">
+                        PDF
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-semibold text-slate-800">
+                        {current.fileName}
+                      </p>
+                      <p className="text-[10px] font-medium text-emerald-700">
+                        Ready for scan
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="mt-3 text-[11px] italic text-slate-400">
+                    {strings.noFileSelected}
+                  </p>
+                )}
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <label className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100">
-                  Upload
+
+              <div className="mt-3.5 flex flex-wrap gap-2">
+                <label className="cursor-pointer rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-100">
+                  Upload File
                   <input
                     type="file"
                     accept={slot.accept}
@@ -135,7 +197,7 @@ export default function CameraScanner({
                 <button
                   type="button"
                   onClick={() => void openCamera(slot.kind)}
-                  className="rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                  className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
                 >
                   {strings.cameraBtn}
                 </button>
@@ -143,9 +205,9 @@ export default function CameraScanner({
                   <button
                     type="button"
                     onClick={() => onChange(slot.kind, null)}
-                    className="rounded-lg px-2 py-1.5 text-xs text-rose-600 hover:bg-rose-50"
+                    className="rounded-xl px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
                   >
-                    Clear
+                    Remove
                   </button>
                 )}
               </div>
@@ -155,29 +217,31 @@ export default function CameraScanner({
       </div>
 
       {cameraError && (
-        <p className="text-xs font-medium text-amber-700">{cameraError}</p>
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
+          {cameraError}
+        </p>
       )}
 
       {cameraTarget && (
-        <div className="rounded-xl border border-slate-300 bg-slate-900 p-3 text-white">
+        <div className="rounded-2xl border border-slate-300 bg-slate-900 p-4 text-white shadow-lg">
           <video
             ref={videoRef}
             playsInline
             muted
-            className="max-h-64 w-full rounded-lg object-contain"
+            className="max-h-64 w-full rounded-xl object-contain"
           />
-          <div className="mt-2 flex justify-end gap-2">
+          <div className="mt-3 flex justify-end gap-2">
             <button
               type="button"
               onClick={stopCamera}
-              className="rounded-lg bg-slate-700 px-3 py-1.5 text-xs font-medium hover:bg-slate-600"
+              className="rounded-xl bg-slate-700 px-3.5 py-1.5 text-xs font-semibold hover:bg-slate-600"
             >
               {strings.cancelBtn}
             </button>
             <button
               type="button"
               onClick={captureFrame}
-              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium hover:bg-indigo-500"
+              className="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold hover:bg-indigo-500"
             >
               {strings.captureBtn}
             </button>
