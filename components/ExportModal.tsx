@@ -1,40 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import type { AuditInput, AuditResult } from "../lib/auditEngine";
 import type { UiStrings } from "../lib/i18n";
-import { downloadAuditPdf, type ReportSynthesis } from "../lib/pdfGenerator";
+import { downloadAuditPdf } from "../lib/pdfGenerator";
+import type { BillData, FullAuditReport } from "../lib/verdictEngine";
 
 interface ExportModalProps {
   open: boolean;
   onClose: () => void;
-  audit: AuditResult;
-  input: AuditInput;
-  synthesis: ReportSynthesis;
+  report: FullAuditReport;
+  bill: BillData;
+  complaintDraft: string;
   strings: UiStrings;
 }
 
 export default function ExportModal({
   open,
   onClose,
-  audit,
-  input,
-  synthesis,
+  report,
+  bill,
+  complaintDraft,
   strings,
 }: ExportModalProps) {
-  const [tab, setTab] = useState<"grievance" | "rti">("grievance");
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
   if (!open) return null;
 
-  const activeText =
-    tab === "grievance"
-      ? synthesis.grievanceDraft
-      : synthesis.rtiDraft ?? "RTI draft not required for this verdict.";
-
   async function handleCopy() {
-    await navigator.clipboard.writeText(activeText);
+    await navigator.clipboard.writeText(complaintDraft);
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   }
@@ -42,7 +36,7 @@ export default function ExportModal({
   async function handlePdf() {
     setDownloading(true);
     try {
-      await downloadAuditPdf(audit, input, synthesis);
+      await downloadAuditPdf(report, bill, complaintDraft);
     } finally {
       setDownloading(false);
     }
@@ -53,7 +47,9 @@ export default function ExportModal({
       <div className="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3">
           <h2 className="text-base font-bold text-slate-900">
-            {strings.exportComplaintBtn}
+            {report.complaintRecommended
+              ? strings.exportComplaintBtn
+              : "Download Audit Summary"}
           </h2>
           <button
             type="button"
@@ -64,48 +60,30 @@ export default function ExportModal({
           </button>
         </div>
 
-        <div className="mt-4 flex gap-2">
-          <button
-            type="button"
-            onClick={() => setTab("grievance")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-              tab === "grievance"
-                ? "bg-indigo-600 text-white"
-                : "bg-slate-100 text-slate-700"
-            }`}
-          >
-            {strings.grievanceTab}
-          </button>
-          {synthesis.rtiDraft && (
-            <button
-              type="button"
-              onClick={() => setTab("rti")}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                tab === "rti"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-slate-100 text-slate-700"
-              }`}
-            >
-              {strings.rtiTab}
-            </button>
-          )}
-        </div>
-
-        <textarea
-          readOnly
-          value={activeText}
-          rows={11}
-          className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-800"
-        />
+        {report.complaintRecommended ? (
+          <textarea
+            readOnly
+            value={complaintDraft}
+            rows={11}
+            className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-800"
+          />
+        ) : (
+          <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-900">
+            <strong>No complaint needed:</strong> This audit found no billing error. You can
+            still download the PDF audit summary for your household records.
+          </div>
+        )}
 
         <div className="mt-4 flex flex-wrap justify-end gap-2">
-          <button
-            type="button"
-            onClick={() => void handleCopy()}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            {copied ? strings.copiedLabel : strings.copyDraftBtn}
-          </button>
+          {report.complaintRecommended && (
+            <button
+              type="button"
+              onClick={() => void handleCopy()}
+              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              {copied ? strings.copiedLabel : strings.copyDraftBtn}
+            </button>
+          )}
           <button
             type="button"
             disabled={downloading}

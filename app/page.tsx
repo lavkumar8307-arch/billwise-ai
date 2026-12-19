@@ -10,37 +10,38 @@ import EvidenceCard from "../components/EvidenceCard";
 import ExportModal from "../components/ExportModal";
 import PreLoginHeader from "../components/PreLoginHeader";
 import WaterfallChart from "../components/WaterfallChart";
-import type { AuditInput, AuditResult, UtilityType } from "../lib/auditEngine";
 import { getStrings, type Lang } from "../lib/i18n";
-import type { ReportSynthesis } from "../lib/pdfGenerator";
-import { SYNTHETIC_PRESETS } from "../lib/syntheticGenerator";
+import { DEMO_SCENARIOS, type DemoScenario } from "../lib/syntheticGenerator";
+import type { UtilityKind } from "../lib/tariffs";
+import type { BillData, FullAuditReport, MeterData } from "../lib/verdictEngine";
 
-interface ApiAuditedResponse {
+interface ApiV2Audited {
   ok: true;
   status: "audited";
-  auditResult: AuditResult;
-  normalizedInput: AuditInput;
-  synthesis: ReportSynthesis;
+  report: FullAuditReport;
+  bill: BillData;
+  meter: MeterData;
+  complaintDraft: string;
 }
 
-interface ApiNeedsConfirmationResponse {
+interface ApiV2NeedsConfirm {
   ok: true;
   status: "needs_confirmation";
   confidenceScore: number;
-  lowConfidenceFields: string[];
-  validationErrors: string[];
-  draftInput: Record<string, unknown>;
+  draftBill: BillData;
+  draftMeter: MeterData;
 }
 
-interface ApiErrorResponse {
+interface ApiError {
   ok?: false;
-  error?: { message?: string; details?: string[] };
+  error?: { message?: string };
 }
 
-function presetBadgeClass(badge: string): string {
-  if (badge === "Billing Error") return "bg-rose-100 text-rose-800 border-rose-200";
-  if (badge === "Consumer Protection") return "bg-sky-100 text-sky-800 border-sky-200";
-  return "bg-indigo-100 text-indigo-800 border-indigo-200";
+function toneClass(tone: DemoScenario["badgeTone"]): string {
+  if (tone === "red") return "border-rose-200 bg-rose-100 text-rose-800";
+  if (tone === "green") return "border-emerald-200 bg-emerald-100 text-emerald-800";
+  if (tone === "amber") return "border-amber-200 bg-amber-100 text-amber-900";
+  return "border-slate-300 bg-slate-200 text-slate-800";
 }
 
 export default function HomePage() {
@@ -48,27 +49,28 @@ export default function HomePage() {
   const strings = getStrings(lang);
 
   const [tab, setTab] = useState<"demo" | "upload">("demo");
-  const [selectedPresetId, setSelectedPresetId] = useState(SYNTHETIC_PRESETS[0].id);
+  const [selectedDemoId, setSelectedDemoId] = useState(DEMO_SCENARIOS[0].id);
 
   // Upload mode state
   const [attachments, setAttachments] = useState<
     Partial<Record<AttachmentKind, UploadedAttachment>>
   >({});
-  const [utilityType, setUtilityType] = useState<UtilityType>("electricity");
+  const [utilityType, setUtilityType] = useState<UtilityKind>("electricity");
   const [district, setDistrict] = useState("Hyderabad");
   const [pinCode, setPinCode] = useState("500081");
 
-  // Confidence gate state
-  const [pendingDraft, setPendingDraft] = useState<Record<string, unknown> | null>(null);
-  const [pendingErrors, setPendingErrors] = useState<string[]>([]);
-  const [lowFields, setLowFields] = useState<string[]>([]);
+  // Confidence / Review Gate state
+  const [draftBill, setDraftBill] = useState<BillData | null>(null);
+  const [draftMeter, setDraftMeter] = useState<MeterData | null>(null);
+  const [ocrConfidence, setOcrConfidence] = useState<number | null>(null);
 
   // Audit result state
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [audit, setAudit] = useState<AuditResult | null>(null);
-  const [normalizedInput, setNormalizedInput] = useState<AuditInput | null>(null);
-  const [synthesis, setSynthesis] = useState<ReportSynthesis | null>(null);
+  const [report, setReport] = useState<FullAuditReport | null>(null);
+  const [auditedBill, setAuditedBill] = useState<BillData | null>(null);
+  const [auditedMeter, setAuditedMeter] = useState<MeterData | null>(null);
+  const [complaintDraft, setComplaintDraft] = useState<string>("");
   const [exportOpen, setExportOpen] = useState(false);
 
   function handleAttachmentChange(
@@ -87,36 +89,30 @@ export default function HomePage() {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const res = await fetch("/api/audit", {
+      const res = await fetch("/api/v2/audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = (await res.json()) as
-        | ApiAuditedResponse
-        | ApiNeedsConfirmationResponse
-        | ApiErrorResponse;
+      const data = (await res.json()) as ApiV2Audited | ApiV2NeedsConfirm | ApiError;
 
       if (!res.ok || !data || data.ok !== true) {
-        const errData = data as ApiErrorResponse;
-        const details = errData?.error?.details?.join("; ");
-        throw new Error(
-          details || errData?.error?.message || `Audit request failed (${res.status})`
-        );
+        const errData = data as ApiError;
+        throw new Error(errData?.error?.message || `Audit failed (${res.status})`);
       }
 
       if (data.status === "needs_confirmation") {
-        setPendingDraft(data.draftInput);
-        setPendingErrors(data.validationErrors);
-        setLowFields(data.lowConfidenceFields);
-        setAudit(null);
-        setNormalizedInput(null);
-        setSynthesis(null);
+        setDraftBill(data.draftBill);
+        setDraftMeter(data.draftMeter);
+        setOcrConfidence(data.confidenceScore);
+        setReport(null);
       } else {
-        setPendingDraft(null);
-        setAudit(data.auditResult);
-        setNormalizedInput(data.normalizedInput);
-        setSynthesis(data.synthesis);
+        setDraftBill(null);
+        setDraftMeter(null);
+        setReport(data.report);
+        setAuditedBill(data.bill);
+        setAuditedMeter(data.meter);
+        setComplaintDraft(data.complaintDraft);
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Unexpected error occurred.");
@@ -125,18 +121,17 @@ export default function HomePage() {
     }
   }
 
-  function runSyntheticAudit(presetId: string) {
-    const preset = SYNTHETIC_PRESETS.find((p) => p.id === presetId);
-    if (!preset) return;
-    setSelectedPresetId(presetId);
+  function runDemo(scenario: DemoScenario) {
+    setSelectedDemoId(scenario.id);
     void callAuditApi({
       mode: "synthetic",
       lang,
-      syntheticInput: preset.input,
+      bill: scenario.bill,
+      meter: scenario.meter,
     });
   }
 
-  function runUploadAudit() {
+  function runUploadExtract() {
     const list = Object.values(attachments).filter(
       (a): a is UploadedAttachment => Boolean(a)
     );
@@ -152,47 +147,61 @@ export default function HomePage() {
         mimeType,
         base64Data,
       })),
-      userContext: {
-        utilityType,
-        district,
-        pinCode,
-      },
+      userContext: { utilityType, district, pinCode },
     });
   }
 
+  function openManualEntry() {
+    setDraftBill({
+      utilityType,
+      utilityBoard: utilityType === "water" ? "HMWSSB" : "TGSPDCL",
+      district,
+      pinCode,
+      consumerNo: "",
+      billingMonth: new Date().toISOString().slice(0, 7),
+      billingDays: 30,
+      billReadingDate: new Date().toISOString().slice(0, 10),
+      previousReading: null,
+      currentReadingBilled: null,
+      billedUnits: null,
+      billedAmount: null,
+      readingType: "actual",
+      previousBills: [],
+    });
+    setDraftMeter({
+      meterReadingActual: null,
+      meterPhotoDate: new Date().toISOString().slice(0, 10),
+      meterSerialPhysical: null,
+    });
+    setOcrConfidence(null);
+    setErrorMsg(null);
+  }
+
   function confirmAndRunAudit() {
-    if (!pendingDraft) return;
+    if (!draftBill) return;
     void callAuditApi({
       mode: "audit_only",
       lang,
-      extractedInput: pendingDraft,
+      bill: draftBill,
+      meter: draftMeter ?? { meterReadingActual: null },
       confirmed: true,
     });
   }
 
   function handleLangSwitch(newLang: Lang) {
     setLang(newLang);
-    if (normalizedInput && audit) {
+    if (auditedBill && report) {
       void callAuditApi({
         mode: "audit_only",
         lang: newLang,
-        extractedInput: normalizedInput,
+        bill: auditedBill,
+        meter: auditedMeter ?? { meterReadingActual: null },
         confirmed: true,
       });
     }
   }
 
-  function updateDraftField(key: string, value: string | number | null) {
-    setPendingDraft((prev) => (prev ? { ...prev, [key]: value } : prev));
-  }
-
-  const prevAvgUnits =
-    normalizedInput && normalizedInput.previousBills.length > 0
-      ? normalizedInput.previousBills.reduce((s, b) => s + b.billedUnits, 0) /
-        normalizedInput.previousBills.length
-      : null;
-
-  const activeStep = audit ? 3 : pendingDraft ? 2 : 1;
+  const activeStep = report ? 3 : draftBill ? 2 : 1;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-indigo-50/30 pb-16">
@@ -203,8 +212,8 @@ export default function HomePage() {
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-2xs">
           {[
             { num: 1, label: "1. Select Demo or Scan Bill" },
-            { num: 2, label: "2. Verify Extracted Values" },
-            { num: 3, label: "3. Audit Report & Complaint" },
+            { num: 2, label: "2. Review Extracted Values" },
+            { num: 3, label: "3. Honest Audit & Next Steps" },
           ].map((s) => (
             <div key={s.num} className="flex items-center gap-2 text-xs">
               <span
@@ -229,7 +238,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        {/* Input Section */}
+        {/* Input Panel */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div className="flex flex-wrap gap-2">
@@ -238,18 +247,18 @@ export default function HomePage() {
                 onClick={() => setTab("demo")}
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                   tab === "demo"
-                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/20"
+                    ? "bg-indigo-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
-                {strings.demoTab}
+                {strings.demoTab} (6)
               </button>
               <button
                 type="button"
                 onClick={() => setTab("upload")}
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
                   tab === "upload"
-                    ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/20"
+                    ? "bg-indigo-600 text-white shadow-sm"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
@@ -269,16 +278,16 @@ export default function HomePage() {
               <p className="text-xs font-medium text-slate-600">
                 {strings.selectPresetLabel}
               </p>
-              <div className="grid gap-4 md:grid-cols-3">
-                {SYNTHETIC_PRESETS.map((preset) => {
-                  const isSelected = selectedPresetId === preset.id && Boolean(audit);
-                  const unitSuffix = preset.input.utilityType === "electricity" ? "kWh" : "KL";
+              <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+                {DEMO_SCENARIOS.map((sc) => {
+                  const isSelected = selectedDemoId === sc.id && Boolean(report);
+                  const unit = sc.utilityType === "electricity" ? "kWh" : "KL";
                   return (
                     <button
-                      key={preset.id}
+                      key={sc.id}
                       type="button"
                       disabled={loading}
-                      onClick={() => runSyntheticAudit(preset.id)}
+                      onClick={() => runDemo(sc)}
                       className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
                         isSelected
                           ? "border-indigo-500 bg-indigo-50/40 ring-2 ring-indigo-500/30"
@@ -288,28 +297,26 @@ export default function HomePage() {
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${presetBadgeClass(
-                              preset.badge
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${toneClass(
+                              sc.badgeTone
                             )}`}
                           >
-                            {preset.badge}
+                            {sc.expectedVerdictLabel}
                           </span>
                           <span className="text-[11px] font-bold text-slate-500">
-                            {preset.input.billedUnits} {unitSuffix} • ₹
-                            {preset.input.billedAmount.toLocaleString("en-IN")}
+                            {sc.bill.billedUnits ?? "?"} {unit} • ₹
+                            {sc.bill.billedAmount?.toLocaleString("en-IN") ?? "?"}
                           </span>
                         </div>
                         <h3 className="mt-2.5 text-sm font-bold text-slate-900">
-                          {preset.title}
+                          {sc.title}
                         </h3>
                         <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                          {preset.description}
+                          {sc.description}
                         </p>
                       </div>
-                      <span className="mt-4 inline-flex items-center text-xs font-bold text-indigo-600 group-hover:translate-x-0.5 transition-transform">
-                        {loading && selectedPresetId === preset.id
-                          ? strings.auditingBtn
-                          : `${strings.runAuditBtn} →`}
+                      <span className="mt-3.5 inline-flex items-center text-xs font-bold text-indigo-600">
+                        {strings.runAuditBtn} →
                       </span>
                     </button>
                   );
@@ -325,8 +332,8 @@ export default function HomePage() {
                   </label>
                   <select
                     value={utilityType}
-                    onChange={(e) => setUtilityType(e.target.value as UtilityType)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium focus:border-indigo-500 focus:outline-none"
+                    onChange={(e) => setUtilityType(e.target.value as UtilityKind)}
+                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium"
                   >
                     <option value="electricity">{strings.utilityElectricity}</option>
                     <option value="water">{strings.utilityWater}</option>
@@ -340,7 +347,7 @@ export default function HomePage() {
                     type="text"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:border-indigo-500 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium"
                   />
                 </div>
                 <div>
@@ -351,7 +358,7 @@ export default function HomePage() {
                     type="text"
                     value={pinCode}
                     onChange={(e) => setPinCode(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:border-indigo-500 focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium"
                   />
                 </div>
               </div>
@@ -362,15 +369,27 @@ export default function HomePage() {
                 onChange={handleAttachmentChange}
               />
 
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  disabled={loading}
-                  onClick={runUploadAudit}
-                  className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-500 disabled:opacity-60"
-                >
-                  {loading ? strings.auditingBtn : strings.runAuditBtn}
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-[11px] text-slate-500">
+                  🔒 Privacy: Files are processed only for this audit and are not stored.
+                </p>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={openManualEntry}
+                    className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Enter Values Manually
+                  </button>
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={runUploadExtract}
+                    className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60"
+                  >
+                    {loading ? strings.auditingBtn : "Scan & Review Values"}
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -382,66 +401,116 @@ export default function HomePage() {
           )}
         </section>
 
-        {pendingDraft && (
+        {/* Task 8: Extracted Values Review Step */}
+        {draftBill && draftMeter && (
           <section className="rounded-2xl border border-amber-300 bg-amber-50/80 p-6 shadow-xs">
-            <h2 className="text-base font-bold text-slate-900">
-              {strings.confirmHeading}
-            </h2>
-            <p className="mt-1 text-xs text-slate-600">{strings.confirmSub}</p>
-            {pendingErrors.length > 0 && (
-              <ul className="mt-2 list-disc pl-4 text-xs text-rose-700">
-                {pendingErrors.map((e, i) => (
-                  <li key={i}>{e}</li>
-                ))}
-              </ul>
-            )}
-            {lowFields.length > 0 && (
-              <p className="mt-2 text-xs font-medium text-amber-800">
-                Low-confidence fields: {lowFields.join(", ")}
-              </p>
-            )}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  {strings.confirmHeading}
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-600">{strings.confirmSub}</p>
+              </div>
+              {ocrConfidence !== null && (
+                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-amber-900 ring-1 ring-amber-300">
+                  OCR Confidence: {Math.round(ocrConfidence * 100)}%
+                </span>
+              )}
+            </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
-              {[
-                { key: "billedUnits", label: strings.billedUnitsLabel, num: true },
-                { key: "billedAmount", label: strings.billedAmountLabel, num: true },
-                { key: "billingMonth", label: strings.billingMonthLabel, num: false },
-                { key: "previousReading", label: strings.prevReadingLabel, num: true },
-                {
-                  key: "currentReadingBilled",
-                  label: strings.currReadingBilledLabel,
-                  num: true,
-                },
-                {
-                  key: "meterReadingActual",
-                  label: strings.meterReadingActualLabel,
-                  num: true,
-                },
-              ].map((f) => {
-                const rawVal = pendingDraft[f.key];
-                const displayVal =
-                  rawVal === null || rawVal === undefined ? "" : String(rawVal);
-                return (
-                  <div key={f.key}>
-                    <label className="block text-xs font-semibold text-slate-700">
-                      {f.label}
-                    </label>
-                    <input
-                      type={f.num ? "number" : "text"}
-                      value={displayVal}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        if (f.num) {
-                          updateDraftField(f.key, v === "" ? null : Number(v));
-                        } else {
-                          updateDraftField(f.key, v);
-                        }
-                      }}
-                      className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium"
-                    />
-                  </div>
-                );
-              })}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  Utility Board
+                </label>
+                <input
+                  type="text"
+                  value={draftBill.utilityBoard ?? ""}
+                  onChange={(e) =>
+                    setDraftBill({ ...draftBill, utilityBoard: e.target.value })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  {strings.billedUnitsLabel}
+                </label>
+                <input
+                  type="number"
+                  value={draftBill.billedUnits ?? ""}
+                  onChange={(e) =>
+                    setDraftBill({
+                      ...draftBill,
+                      billedUnits: e.target.value === "" ? null : Number(e.target.value),
+                    })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  {strings.billedAmountLabel}
+                </label>
+                <input
+                  type="number"
+                  value={draftBill.billedAmount ?? ""}
+                  onChange={(e) =>
+                    setDraftBill({
+                      ...draftBill,
+                      billedAmount: e.target.value === "" ? null : Number(e.target.value),
+                    })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  {strings.currReadingBilledLabel}
+                </label>
+                <input
+                  type="number"
+                  value={draftBill.currentReadingBilled ?? ""}
+                  onChange={(e) =>
+                    setDraftBill({
+                      ...draftBill,
+                      currentReadingBilled:
+                        e.target.value === "" ? null : Number(e.target.value),
+                    })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  {strings.meterReadingActualLabel}
+                </label>
+                <input
+                  type="number"
+                  value={draftMeter.meterReadingActual ?? ""}
+                  onChange={(e) =>
+                    setDraftMeter({
+                      ...draftMeter,
+                      meterReadingActual:
+                        e.target.value === "" ? null : Number(e.target.value),
+                    })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  Meter Photo Date
+                </label>
+                <input
+                  type="date"
+                  value={draftMeter.meterPhotoDate ?? ""}
+                  onChange={(e) =>
+                    setDraftMeter({ ...draftMeter, meterPhotoDate: e.target.value })
+                  }
+                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                />
+              </div>
             </div>
 
             <div className="mt-4 flex justify-end">
@@ -449,48 +518,46 @@ export default function HomePage() {
                 type="button"
                 disabled={loading}
                 onClick={confirmAndRunAudit}
-                className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+                className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500"
               >
-                {loading ? strings.auditingBtn : strings.confirmBtn}
+                {strings.confirmBtn}
               </button>
             </div>
           </section>
         )}
 
-        {audit && normalizedInput && synthesis && (
+        {/* Results */}
+        {report && auditedBill && (
           <div className="space-y-6">
             <EvidenceCard
-              audit={audit}
-              input={normalizedInput}
-              verdictSummary={synthesis.verdictSummary}
-              escalationSteps={synthesis.escalationSteps}
+              report={report}
+              bill={auditedBill}
+              lang={lang}
               strings={strings}
               onOpenExport={() => setExportOpen(true)}
             />
 
-            <WaterfallChart
-              audit={audit}
-              input={normalizedInput}
-              strings={strings}
-            />
+            <WaterfallChart report={report} bill={auditedBill} strings={strings} />
 
             <ApplianceSliders
-              utilityType={normalizedInput.utilityType}
-              billedUnits={normalizedInput.billedUnits}
-              previousAvgUnits={prevAvgUnits}
+              utilityType={report.utilityType}
+              billedUnits={auditedBill.billedUnits ?? 0}
+              previousAvgUnits={report.whyItRose.priorAvgUnits}
               strings={strings}
             />
 
             <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] text-slate-500">
-              <strong>{strings.disclaimerLabel}:</strong> {synthesis.disclaimer}
+              <strong>{strings.disclaimerLabel}:</strong> {report.disclaimer} Files are
+              processed only for this audit and not stored; personal details are masked in
+              exports.
             </p>
 
             <ExportModal
               open={exportOpen}
               onClose={() => setExportOpen(false)}
-              audit={audit}
-              input={normalizedInput}
-              synthesis={synthesis}
+              report={report}
+              bill={auditedBill}
+              complaintDraft={complaintDraft}
               strings={strings}
             />
           </div>
