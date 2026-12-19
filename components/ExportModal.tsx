@@ -24,8 +24,43 @@ export default function ExportModal({
 }: ExportModalProps) {
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveMsg, setSaveMsg] = useState<string | null>(null);
 
   if (!open) return null;
+
+  async function handleSaveToSupabase() {
+    setSaving(true);
+    setSaveMsg(null);
+    try {
+      const res = await fetch("/api/audits", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          utilityType: report.utilityType,
+          utilityBoard: report.tariff?.board_code ?? bill.utilityBoard,
+          district: bill.district,
+          billingMonth: bill.billingMonth,
+          billedUnits: bill.billedUnits,
+          billedAmount: report.billedAmount,
+          expectedAmount: report.expectedAmount,
+          varianceRupees: report.varianceRupees,
+          verdict: report.verdict,
+          confidence: report.confidence,
+          reasons: report.reasons,
+        }),
+      });
+      const data = (await res.json()) as { ok?: boolean; error?: { message?: string } };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error?.message || "Could not save audit.");
+      }
+      setSaveMsg("Saved masked summary to Supabase.");
+    } catch (err) {
+      setSaveMsg(err instanceof Error ? err.message : "Save failed.");
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function handleCopy() {
     await navigator.clipboard.writeText(complaintDraft);
@@ -74,7 +109,19 @@ export default function ExportModal({
           </div>
         )}
 
-        <div className="mt-4 flex flex-wrap justify-end gap-2">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => void handleSaveToSupabase()}
+              className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+            >
+              {saving ? "Saving..." : "Save Summary (Opt-in)"}
+            </button>
+            {saveMsg && <span className="text-[11px] text-slate-600">{saveMsg}</span>}
+          </div>
+          <div className="flex flex-wrap gap-2">
           {report.complaintRecommended && (
             <button
               type="button"
@@ -92,6 +139,7 @@ export default function ExportModal({
           >
             {downloading ? "Generating..." : strings.downloadPdfBtn}
           </button>
+          </div>
         </div>
       </div>
     </div>
