@@ -14,6 +14,15 @@ export default function App({ lang = "en", onLangChange, onRunAudit }) {
   const [scrolled, setScrolled] = useState(false);
   const s = getLandingStrings(lang);
 
+  function scrollToSection(e, id) {
+    e.preventDefault();
+    setMobile(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   useEffect(() => {
     const key = (e) => {
       if (e.key === "Escape") setMobile(false);
@@ -59,11 +68,11 @@ export default function App({ lang = "en", onLangChange, onRunAudit }) {
             </a>
 
             <div className="nav-links">
-              <a href="#audit">{s.navAudit}</a>
-              <a href="#how-it-works">{s.navHow}</a>
-              <a href="#demo-types">{s.navVerdicts}</a>
-              <a href="#helpful-tips">{s.navTips}</a>
-              <a href="#faq-section">{s.navFaq}</a>
+              <a href="#audit" onClick={(e) => scrollToSection(e, "audit")}>{s.navAudit}</a>
+              <a href="#how-it-works" onClick={(e) => scrollToSection(e, "how-it-works")}>{s.navHow}</a>
+              <a href="#demo-types" onClick={(e) => scrollToSection(e, "demo-types")}>{s.navVerdicts}</a>
+              <a href="#helpful-tips" onClick={(e) => scrollToSection(e, "helpful-tips")}>{s.navTips}</a>
+              <a href="#faq-section" onClick={(e) => scrollToSection(e, "faq-section")}>{s.navFaq}</a>
             </div>
 
             <div className="nav-actions">
@@ -135,19 +144,19 @@ export default function App({ lang = "en", onLangChange, onRunAudit }) {
                   ✕
                 </button>
               </div>
-              <a className="mobile-row" href="#audit" onClick={() => setMobile(false)}>
+              <a className="mobile-row" href="#audit" onClick={(e) => scrollToSection(e, "audit")}>
                 {s.navAudit}
               </a>
-              <a className="mobile-row" href="#how-it-works" onClick={() => setMobile(false)}>
+              <a className="mobile-row" href="#how-it-works" onClick={(e) => scrollToSection(e, "how-it-works")}>
                 {s.navHow}
               </a>
-              <a className="mobile-row" href="#demo-types" onClick={() => setMobile(false)}>
+              <a className="mobile-row" href="#demo-types" onClick={(e) => scrollToSection(e, "demo-types")}>
                 {s.navVerdicts}
               </a>
-              <a className="mobile-row" href="#helpful-tips" onClick={() => setMobile(false)}>
+              <a className="mobile-row" href="#helpful-tips" onClick={(e) => scrollToSection(e, "helpful-tips")}>
                 {s.navTips}
               </a>
-              <a className="mobile-row" href="#faq-section" onClick={() => setMobile(false)}>
+              <a className="mobile-row" href="#faq-section" onClick={(e) => scrollToSection(e, "faq-section")}>
                 {s.navFaq}
               </a>
               <div className="mobile-actions">

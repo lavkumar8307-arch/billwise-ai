@@ -4,6 +4,24 @@
   color-scheme: light;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+#audit,
+#how-it-works,
+#demo-types,
+#helpful-tips,
+#faq-section {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background-color: #f8fafc;
   color: #0f172a;

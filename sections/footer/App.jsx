@@ -55,10 +55,18 @@ export default function App({ lang = "en", onRunAudit }) {
               <p style={{ marginTop: 6, fontSize: 13, opacity: 0.8 }}>{s.footerText}</p>
             </div>
             <nav style={{ display: "flex", flexWrap: "wrap", gap: 18, fontSize: 13 }}>
-              <a href="#audit">{s.navAudit}</a>
-              <a href="#demo-types">{s.navVerdicts}</a>
-              <a href="#helpful-tips">{s.navTips}</a>
-              <a href="#faq-section">{s.navFaq}</a>
+              {["audit", "demo-types", "helpful-tips", "faq-section"].map((id, idx) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                >
+                  {[s.navAudit, s.navVerdicts, s.navTips, s.navFaq][idx]}
+                </a>
+              ))}
             </nav>
           </div>
           <div style={{ paddingTop: 18, fontSize: 12, opacity: 0.75, display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12 }}>
