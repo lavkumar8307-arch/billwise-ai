@@ -30,32 +30,6 @@ export default function App({ lang = "en", onLangChange, onRunAudit }) {
   return (
     <header className="reconstruction">
       <div className="section-texture" />
-      <div className="announcement">
-        <div className="noise n0" />
-        <div className="noise n1" />
-        <div className="noise n2" />
-        <div className="marquee" data-announcement-marquee>
-          {[0, 1].map((copy) => (
-            <div className="marquee-half" key={copy}>
-              {[0, 1, 2].map((rep) => (
-                <a
-                  key={rep}
-                  href="#audit"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onRunAudit?.("demo");
-                  }}
-                  tabIndex={copy || rep ? -1 : 0}
-                  aria-hidden={copy || rep ? true : undefined}
-                >
-                  <span>{s.announcementCta}</span>
-                  {s.announcementText}
-                </a>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       <nav className={scrolled ? "scrolled" : ""}>
         <div className="nav-container">
