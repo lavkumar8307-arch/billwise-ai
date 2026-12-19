@@ -54,6 +54,17 @@ export interface UiStrings {
   statusUnconfirmed: string;
   noFileSelected: string;
   selectPresetLabel: string;
+  helpsHeadline: string;
+  card1Title: string;
+  card1Desc: string;
+  card1Btn: string;
+  card2Title: string;
+  card2Desc: string;
+  card3Title: string;
+  card3Desc: string;
+  card4Title: string;
+  card4Desc: string;
+  card4Btn: string;
 }
 
 const EN: UiStrings = {
@@ -110,6 +121,22 @@ const EN: UiStrings = {
   statusUnconfirmed: "Needs Verification",
   noFileSelected: "No file chosen",
   selectPresetLabel: "Choose a realistic Telangana scenario to audit instantly:",
+  helpsHeadline:
+    "Understand, verify and act on your bill with an assistant that explains it in your own language.",
+  card1Title: "Scan",
+  card1Desc:
+    "Upload a photo or PDF of your electricity or water bill, plus a meter photo. Fix anything we misread before the audit.",
+  card1Btn: "Scan bill",
+  card2Title: "Check",
+  card2Desc:
+    "We recalculate your bill slab by slab and compare it with past bills, the season and the billing period.",
+  card3Title: "Understand",
+  card3Desc:
+    "Get a short, plain explanation of why your bill rose, with the biggest reasons ranked in rupees.",
+  card4Title: "Act",
+  card4Desc:
+    "Know exactly which documents to bring, or hear clearly that no complaint is needed.",
+  card4Btn: "Complaint pack",
 };
 
 const TE: UiStrings = {
@@ -166,6 +193,22 @@ const TE: UiStrings = {
   statusUnconfirmed: "ధృవీకరణ అవసరం",
   noFileSelected: "ఫైల్ ఎంచుకోలేదు",
   selectPresetLabel: "వెంటనే పరీక్షించడానికి ఒక తెలంగాణ బిల్ ఉదాహరణను ఎంచుకోండి:",
+  helpsHeadline:
+    "మీ బిల్లును మీ స్వంత భాషలో అర్థం చేసుకుని, సరిచూసుకుని, సరైన చర్య తీసుకోండి.",
+  card1Title: "స్కాన్",
+  card1Desc:
+    "మీ కరెంట్ లేదా నీటి బిల్లు ఫోటో/PDF మరియు మీటర్ ఫోటో అప్‌లోడ్ చేయండి. ఆడిట్ ముందు వివరాలను సరిచేసుకోవచ్చు.",
+  card1Btn: "బిల్ స్కాన్",
+  card2Title: "తనిఖీ",
+  card2Desc:
+    "స్లాబ్ వారీగా బిల్లును మళ్లీ లెక్కించి, పాత బిల్లులు, సీజన్ మరియు బిల్లింగ్ రోజులతో పోల్చి చూస్తాము.",
+  card3Title: "అర్థం",
+  card3Desc:
+    "బిల్లు ఎందుకు పెరిగిందో రూపాయల వారీగా ముఖ్య కారణాలతో సరళమైన భాషలో తెలుసుకోండి.",
+  card4Title: "చర్య",
+  card4Desc:
+    "ఫిర్యాదుకు ఏ పత్రాలు కావాలో తెలుసుకోండి లేదా ఫిర్యాదు అవసరం లేదని స్పష్టంగా తెలుసుకోండి.",
+  card4Btn: "ఫిర్యాదు ప్యాక్",
 };
 
 const HI: UiStrings = {
@@ -222,6 +265,22 @@ const HI: UiStrings = {
   statusUnconfirmed: "सत्यापन आवश्यक",
   noFileSelected: "कोई फ़ाइल नहीं चुनी गई",
   selectPresetLabel: "तुरंत परीक्षण के लिए एक तेलंगाना बिल परिदृश्य चुनें:",
+  helpsHeadline:
+    "अपनी ही भाषा में समझाने वाले सहायक के साथ अपने बिल को समझें, जांचें और सही कदम उठाएं।",
+  card1Title: "स्कैन",
+  card1Desc:
+    "बिजली या पानी के बिल की फोटो/PDF और मीटर फोटो अपलोड करें। ऑडिट से पहले किसी भी गलती को सुधारें।",
+  card1Btn: "बिल स्कैन करें",
+  card2Title: "जांच",
+  card2Desc:
+    "हम स्लैब-दर-स्लैब बिल की दोबारा गणना करते हैं और पिछले बिलों, मौसम व बिलिंग दिनों से तुलना करते हैं।",
+  card3Title: "समझें",
+  card3Desc:
+    "रुपयों में रैंक किए गए कारणों के साथ सरल भाषा में जानें कि आपका बिल क्यों बढ़ा।",
+  card4Title: "कार्रवाई",
+  card4Desc:
+    "जानें कि कौन से दस्तावेज़ साथ ले जाने हैं, या स्पष्ट रूप से जानें कि शिकायत की ज़रूरत नहीं है।",
+  card4Btn: "शिकायत पैक",
 };
 
 const DICTIONARIES: Record<Lang, UiStrings> = { en: EN, te: TE, hi: HI };

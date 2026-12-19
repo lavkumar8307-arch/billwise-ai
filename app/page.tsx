@@ -1,20 +1,14 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useState } from "react";
-import "../sections/demos-and-tutorials-that/style.css";
 import ApplianceSliders from "../components/ApplianceSliders";
-
-const DemosAndTutorialsThat = dynamic(
-  () => import("../sections/demos-and-tutorials-that/App"),
-  { ssr: false }
-);
 import CameraScanner, {
   type AttachmentKind,
   type UploadedAttachment,
 } from "../components/CameraScanner";
 import EvidenceCard from "../components/EvidenceCard";
 import ExportModal from "../components/ExportModal";
+import HowItHelpsCards from "../components/HowItHelpsCards";
 import PreLoginHeader from "../components/PreLoginHeader";
 import WaterfallChart from "../components/WaterfallChart";
 import { getStrings, type Lang } from "../lib/i18n";
@@ -45,10 +39,10 @@ interface ApiError {
 }
 
 function toneClass(tone: DemoScenario["badgeTone"]): string {
-  if (tone === "red") return "border-rose-200 bg-rose-100 text-rose-800";
-  if (tone === "green") return "border-emerald-200 bg-emerald-100 text-emerald-800";
-  if (tone === "amber") return "border-amber-200 bg-amber-100 text-amber-900";
-  return "border-slate-300 bg-slate-200 text-slate-800";
+  if (tone === "red") return "border-rose-200 bg-rose-50 text-rose-800";
+  if (tone === "green") return "border-emerald-200 bg-emerald-50 text-emerald-800";
+  if (tone === "amber") return "border-amber-200 bg-amber-50 text-amber-900";
+  return "border-slate-300 bg-slate-100 text-slate-800";
 }
 
 export default function HomePage() {
@@ -208,38 +202,43 @@ export default function HomePage() {
     }
   }
 
-  const activeStep = report ? 3 : draftBill ? 2 : 1;
-
   function scrollToAudit(targetTab: "demo" | "upload") {
     setTab(targetTab);
     document.getElementById("audit")?.scrollIntoView({ behavior: "smooth" });
   }
 
+  const activeStep = report ? 3 : draftBill ? 2 : 1;
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-indigo-50/30 pb-16">
+    <div className="bw-ui min-h-screen bg-[var(--bg)] pb-20 text-[var(--text)]">
       <PreLoginHeader lang={lang} onLangChange={handleLangSwitch} strings={strings} />
 
-      <div className="demos-and-tutorials-that-root">
-        <DemosAndTutorialsThat
-          onUploadClick={() => scrollToAudit("upload")}
-          onDemoClick={() => scrollToAudit("demo")}
-        />
-      </div>
+      {/* Four Illustrated Cards Section (Scan / Check / Understand / Act) */}
+      <HowItHelpsCards
+        strings={strings}
+        tariffVerified={report?.tariff?.verified ?? true}
+        currentVerdict={report?.verdict ?? null}
+        onScanClick={() => scrollToAudit("upload")}
+        onCheckClick={() => {
+          if (report) setExportOpen(true);
+          else scrollToAudit("demo");
+        }}
+      />
 
-      <main id="audit" className="mx-auto mt-8 max-w-6xl space-y-6 px-4 sm:px-6">
-        {/* Stepper */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-2xs">
+      <main id="audit" className="mx-auto mt-6 max-w-6xl space-y-6 px-4 sm:px-6">
+        {/* Clean Pill Stepper */}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-full border border-[var(--line)] bg-[var(--card)] px-6 py-3 shadow-2xs">
           {[
             { num: 1, label: "1. Select Demo or Scan Bill" },
             { num: 2, label: "2. Review Extracted Values" },
             { num: 3, label: "3. Honest Audit & Next Steps" },
           ].map((s) => (
-            <div key={s.num} className="flex items-center gap-2 text-xs">
+            <div key={s.num} className="flex items-center gap-2.5 text-xs">
               <span
                 className={`flex h-6 w-6 items-center justify-center rounded-full font-bold ${
                   activeStep >= s.num
-                    ? "bg-indigo-600 text-white"
-                    : "bg-slate-100 text-slate-500"
+                    ? "bg-[var(--ink-btn)] text-[var(--ink-btn-text)]"
+                    : "bg-[var(--badge-bg)] text-[var(--muted)]"
                 }`}
               >
                 {s.num}
@@ -247,8 +246,8 @@ export default function HomePage() {
               <span
                 className={
                   activeStep >= s.num
-                    ? "font-semibold text-slate-900"
-                    : "font-medium text-slate-400"
+                    ? "font-semibold text-[var(--text)]"
+                    : "font-medium text-[var(--muted)]"
                 }
               >
                 {s.label}
@@ -257,17 +256,17 @@ export default function HomePage() {
           ))}
         </div>
 
-        {/* Input Panel */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        {/* Input Section */}
+        <section className="bw-card p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setTab("demo")}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`min-h-[44px] rounded-full px-5 py-2 text-xs font-semibold transition ${
                   tab === "demo"
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-[var(--ink-btn)] text-[var(--ink-btn-text)]"
+                    : "bg-[var(--badge-bg)] text-[var(--muted)] hover:text-[var(--text)]"
                 }`}
               >
                 {strings.demoTab} (6)
@@ -275,109 +274,110 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setTab("upload")}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
+                className={`min-h-[44px] rounded-full px-5 py-2 text-xs font-semibold transition ${
                   tab === "upload"
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                    ? "bg-[var(--ink-btn)] text-[var(--ink-btn-text)]"
+                    : "bg-[var(--badge-bg)] text-[var(--muted)] hover:text-[var(--text)]"
                 }`}
               >
                 {strings.uploadTab}
               </button>
             </div>
             {loading && (
-              <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-                <span className="h-2 w-2 animate-ping rounded-full bg-indigo-600" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--badge-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text)]">
+                <span className="h-2 w-2 animate-ping rounded-full bg-[var(--text)]" />
                 {strings.auditingBtn}
               </span>
             )}
           </div>
 
           {tab === "demo" ? (
-            <div className="mt-4 space-y-4">
-              <p className="text-xs font-medium text-slate-600">
+            <div className="mt-5 space-y-4">
+              <p className="text-xs font-medium text-[var(--muted)]">
                 {strings.selectPresetLabel}
               </p>
-              <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {DEMO_SCENARIOS.map((sc) => {
                   const isSelected = selectedDemoId === sc.id && Boolean(report);
                   const unit = sc.utilityType === "electricity" ? "kWh" : "KL";
                   return (
-                    <button
+                    <div
                       key={sc.id}
-                      type="button"
-                      disabled={loading}
-                      onClick={() => runDemo(sc)}
-                      className={`group flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${
-                        isSelected
-                          ? "border-indigo-500 bg-indigo-50/40 ring-2 ring-indigo-500/30"
-                          : "border-slate-200 bg-slate-50/60 hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white hover:shadow-sm"
+                      className={`bw-card bw-card-hover flex flex-col justify-between p-6 text-left ${
+                        isSelected ? "!border-2 !border-[var(--text)]" : ""
                       }`}
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span
-                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${toneClass(
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${toneClass(
                               sc.badgeTone
                             )}`}
                           >
                             {sc.expectedVerdictLabel}
                           </span>
-                          <span className="text-[11px] font-bold text-slate-500">
+                          <span className="rounded-full bg-[var(--badge-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--muted)]">
                             {sc.bill.billedUnits ?? "?"} {unit} • ₹
                             {sc.bill.billedAmount?.toLocaleString("en-IN") ?? "?"}
                           </span>
                         </div>
-                        <h3 className="mt-2.5 text-sm font-bold text-slate-900">
+                        <h3 className="mt-3 text-base font-extrabold tracking-tight text-[var(--text)]">
                           {sc.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted)]">
                           {sc.description}
                         </p>
                       </div>
-                      <span className="mt-3.5 inline-flex items-center text-xs font-bold text-indigo-600">
-                        {strings.runAuditBtn} →
-                      </span>
-                    </button>
+                      <button
+                        type="button"
+                        disabled={loading}
+                        onClick={() => runDemo(sc)}
+                        className="bw-pill-btn mt-5 w-full"
+                      >
+                        <span>{strings.runAuditBtn}</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    </div>
                   );
                 })}
               </div>
             </div>
           ) : (
-            <div className="mt-4 space-y-4">
-              <div className="grid gap-3 sm:grid-cols-3">
+            <div className="mt-5 space-y-5">
+              <div className="grid gap-3.5 sm:grid-cols-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-[var(--text)]">
                     Utility
                   </label>
                   <select
                     value={utilityType}
                     onChange={(e) => setUtilityType(e.target.value as UtilityKind)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium"
+                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-medium text-[var(--text)]"
                   >
                     <option value="electricity">{strings.utilityElectricity}</option>
                     <option value="water">{strings.utilityWater}</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-[var(--text)]">
                     {strings.districtLabel}
                   </label>
                   <input
                     type="text"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium"
+                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-medium text-[var(--text)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">
+                  <label className="block text-xs font-semibold text-[var(--text)]">
                     {strings.pinCodeLabel}
                   </label>
                   <input
                     type="text"
                     value={pinCode}
                     onChange={(e) => setPinCode(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium"
+                    className="mt-1.5 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs font-medium text-[var(--text)]"
                   />
                 </div>
               </div>
@@ -389,14 +389,14 @@ export default function HomePage() {
               />
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[var(--muted)]">
                   🔒 Privacy: Files are processed only for this audit and are not stored.
                 </p>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={openManualEntry}
-                    className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    className="min-h-[44px] rounded-full border border-[var(--line)] bg-[var(--card)] px-5 py-2 text-xs font-semibold text-[var(--text)] hover:bg-[var(--badge-bg)]"
                   >
                     Enter Values Manually
                   </button>
@@ -404,7 +404,7 @@ export default function HomePage() {
                     type="button"
                     disabled={loading}
                     onClick={runUploadExtract}
-                    className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-500 disabled:opacity-60"
+                    className="bw-pill-btn disabled:opacity-60"
                   >
                     {loading ? strings.auditingBtn : "Scan & Review Values"}
                   </button>
@@ -414,32 +414,32 @@ export default function HomePage() {
           )}
 
           {errorMsg && (
-            <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
+            <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800">
               {errorMsg}
             </div>
           )}
         </section>
 
-        {/* Task 8: Extracted Values Review Step */}
+        {/* Extracted Values Review Step */}
         {draftBill && draftMeter && (
-          <section className="rounded-2xl border border-amber-300 bg-amber-50/80 p-6 shadow-xs">
+          <section className="bw-card border-amber-300 bg-amber-50/40 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <h2 className="text-base font-bold text-[var(--text)]">
                   {strings.confirmHeading}
                 </h2>
-                <p className="mt-0.5 text-xs text-slate-600">{strings.confirmSub}</p>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">{strings.confirmSub}</p>
               </div>
               {ocrConfidence !== null && (
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-amber-900 ring-1 ring-amber-300">
+                <span className="rounded-full border border-amber-300 bg-[var(--card)] px-3 py-1 text-xs font-bold text-amber-900">
                   OCR Confidence: {Math.round(ocrConfidence * 100)}%
                 </span>
               )}
             </div>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="mt-4 grid gap-3.5 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-[var(--text)]">
                   Utility Board
                 </label>
                 <input
@@ -448,11 +448,11 @@ export default function HomePage() {
                   onChange={(e) =>
                     setDraftBill({ ...draftBill, utilityBoard: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                  className="mt-1 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs text-[var(--text)]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-[var(--text)]">
                   {strings.billedUnitsLabel}
                 </label>
                 <input
@@ -464,11 +464,11 @@ export default function HomePage() {
                       billedUnits: e.target.value === "" ? null : Number(e.target.value),
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                  className="mt-1 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs text-[var(--text)]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-[var(--text)]">
                   {strings.billedAmountLabel}
                 </label>
                 <input
@@ -480,11 +480,11 @@ export default function HomePage() {
                       billedAmount: e.target.value === "" ? null : Number(e.target.value),
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                  className="mt-1 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs text-[var(--text)]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-[var(--text)]">
                   {strings.currReadingBilledLabel}
                 </label>
                 <input
@@ -497,11 +497,11 @@ export default function HomePage() {
                         e.target.value === "" ? null : Number(e.target.value),
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                  className="mt-1 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs text-[var(--text)]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-[var(--text)]">
                   {strings.meterReadingActualLabel}
                 </label>
                 <input
@@ -514,11 +514,11 @@ export default function HomePage() {
                         e.target.value === "" ? null : Number(e.target.value),
                     })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                  className="mt-1 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs text-[var(--text)]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-xs font-semibold text-[var(--text)]">
                   Meter Photo Date
                 </label>
                 <input
@@ -527,19 +527,19 @@ export default function HomePage() {
                   onChange={(e) =>
                     setDraftMeter({ ...draftMeter, meterPhotoDate: e.target.value })
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
+                  className="mt-1 min-h-[44px] w-full rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-2 text-xs text-[var(--text)]"
                 />
               </div>
             </div>
 
-            <div className="mt-4 flex justify-end">
+            <div className="mt-5 flex justify-end">
               <button
                 type="button"
                 disabled={loading}
                 onClick={confirmAndRunAudit}
-                className="rounded-xl bg-indigo-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500"
+                className="bw-pill-btn"
               >
-                {strings.confirmBtn}
+                {loading ? strings.auditingBtn : strings.confirmBtn}
               </button>
             </div>
           </section>
@@ -565,10 +565,10 @@ export default function HomePage() {
               strings={strings}
             />
 
-            <p className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] text-slate-500">
-              <strong>{strings.disclaimerLabel}:</strong> {report.disclaimer} Files are
-              processed only for this audit and not stored; personal details are masked in
-              exports.
+            <p className="bw-card px-5 py-3.5 text-[11px] text-[var(--muted)]">
+              <strong className="text-[var(--text)]">{strings.disclaimerLabel}:</strong>{" "}
+              {report.disclaimer} Files are processed only for this audit and not stored;
+              personal details are masked in exports.
             </p>
 
             <ExportModal
