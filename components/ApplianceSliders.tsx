@@ -36,11 +36,11 @@ export default function ApplianceSliders({
       : null;
 
   return (
-    <div className="bw-card p-6 sm:p-8">
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-base font-bold text-[var(--text)]">{strings.applianceTitle}</h3>
-          <p className="mt-0.5 text-xs text-[var(--muted)]">{strings.applianceSub}</p>
+          <h3 className="text-sm font-bold text-slate-900">{strings.applianceTitle}</h3>
+          <p className="mt-0.5 text-xs text-slate-500">{strings.applianceSub}</p>
         </div>
         {explainedPct !== null && (
           <span
@@ -50,18 +50,18 @@ export default function ApplianceSliders({
                 : "bg-amber-50 text-amber-800"
             }`}
           >
-            Explains ~{explainedPct}% of increase (estimate)
+            Explains ~{explainedPct}% of increase
           </span>
         )}
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
-          <div className="flex justify-between text-xs font-semibold text-[var(--text)]">
+      <div className="mt-5 grid gap-5 sm:grid-cols-3">
+        <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+          <div className="flex justify-between text-xs font-semibold text-slate-700">
             <span>
               {utilityType === "electricity" ? "AC Usage (hrs/day)" : "Garden / Wash"}
             </span>
-            <span>{acHours}</span>
+            <span className="text-indigo-700">{acHours}</span>
           </div>
           <input
             type="range"
@@ -69,15 +69,15 @@ export default function ApplianceSliders({
             max={12}
             value={acHours}
             onChange={(e) => setAcHours(Number(e.target.value))}
-            className="mt-3 w-full accent-[var(--text)]"
+            className="mt-2.5 w-full accent-indigo-600"
           />
         </div>
 
         {utilityType === "electricity" && (
-          <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
-            <div className="flex justify-between text-xs font-semibold text-[var(--text)]">
+          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+            <div className="flex justify-between text-xs font-semibold text-slate-700">
               <span>Geyser / Heater (hrs/day)</span>
-              <span>{geyserHours}</span>
+              <span className="text-indigo-700">{geyserHours}</span>
             </div>
             <input
               type="range"
@@ -85,15 +85,15 @@ export default function ApplianceSliders({
               max={6}
               value={geyserHours}
               onChange={(e) => setGeyserHours(Number(e.target.value))}
-              className="mt-3 w-full accent-[var(--text)]"
+              className="mt-2.5 w-full accent-indigo-600"
             />
           </div>
         )}
 
-        <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg)] p-4">
-          <div className="flex justify-between text-xs font-semibold text-[var(--text)]">
+        <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+          <div className="flex justify-between text-xs font-semibold text-slate-700">
             <span>Additional Household Members</span>
-            <span>{extraGuests}</span>
+            <span className="text-indigo-700">{extraGuests}</span>
           </div>
           <input
             type="range"
@@ -101,22 +101,22 @@ export default function ApplianceSliders({
             max={6}
             value={extraGuests}
             onChange={(e) => setExtraGuests(Number(e.target.value))}
-            className="mt-3 w-full accent-[var(--text)]"
+            className="mt-2.5 w-full accent-indigo-600"
           />
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--line)] bg-[var(--bg)] px-4 py-3 text-xs">
-        <span className="text-[var(--muted)]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-xs">
+        <span className="text-slate-700">
           Estimated appliance/seasonal addition:{" "}
-          <strong className="text-[var(--text)]">
+          <strong className="text-indigo-700">
             +{estimatedExtraUnits} {unitLabel}
           </strong>
         </span>
         {delta !== null && (
-          <span className="text-[var(--muted)]">
+          <span className="text-slate-700">
             Observed increase vs prior average:{" "}
-            <strong className="text-[var(--text)]">
+            <strong className="text-slate-900">
               {delta >= 0 ? "+" : ""}
               {delta} {unitLabel}
             </strong>

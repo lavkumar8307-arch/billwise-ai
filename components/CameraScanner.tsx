@@ -135,24 +135,24 @@ export default function CameraScanner({
           return (
             <div
               key={slot.kind}
-              className={`flex flex-col justify-between rounded-3xl border border-dashed p-5 transition-all ${
+              className={`flex flex-col justify-between rounded-2xl border-2 border-dashed p-4 transition-all ${
                 current
-                  ? "border-emerald-300 bg-emerald-50/30"
-                  : "border-[var(--line)] bg-[var(--bg)] hover:border-slate-400"
+                  ? "border-emerald-300 bg-emerald-50/40"
+                  : "border-slate-200 bg-slate-50/70 hover:border-indigo-300 hover:bg-indigo-50/20"
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-[var(--text)]">
+                  <p className="text-xs font-bold text-slate-800">
                     {strings[slot.labelKey]}
                   </p>
                   {slot.required && (
-                    <span className="rounded-full bg-[var(--ink-btn)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ink-btn-text)]">
+                    <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
                       Required
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-[11px] text-[var(--muted)]">{slot.hint}</p>
+                <p className="mt-1 text-[11px] text-slate-500">{slot.hint}</p>
 
                 {current ? (
                   <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-white p-2">
@@ -185,7 +185,7 @@ export default function CameraScanner({
               </div>
 
               <div className="mt-3.5 flex flex-wrap gap-2">
-                <label className="inline-flex min-h-[40px] cursor-pointer items-center rounded-full border border-[var(--line)] bg-[var(--card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text)] shadow-2xs transition hover:bg-[var(--badge-bg)]">
+                <label className="cursor-pointer rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:bg-slate-100">
                   Upload File
                   <input
                     type="file"
@@ -197,7 +197,7 @@ export default function CameraScanner({
                 <button
                   type="button"
                   onClick={() => void openCamera(slot.kind)}
-                  className="min-h-[40px] rounded-full bg-[var(--ink-btn)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-btn-text)] transition hover:opacity-90"
+                  className="rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100"
                 >
                   {strings.cameraBtn}
                 </button>
