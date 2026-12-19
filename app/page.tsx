@@ -1,7 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
+import "../sections/demos-and-tutorials-that/style.css";
 import ApplianceSliders from "../components/ApplianceSliders";
+
+const DemosAndTutorialsThat = dynamic(
+  () => import("../sections/demos-and-tutorials-that/App"),
+  { ssr: false }
+);
 import CameraScanner, {
   type AttachmentKind,
   type UploadedAttachment,
@@ -203,11 +210,23 @@ export default function HomePage() {
 
   const activeStep = report ? 3 : draftBill ? 2 : 1;
 
+  function scrollToAudit(targetTab: "demo" | "upload") {
+    setTab(targetTab);
+    document.getElementById("audit")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-slate-50 to-indigo-50/30 pb-16">
       <PreLoginHeader lang={lang} onLangChange={handleLangSwitch} strings={strings} />
 
-      <main className="mx-auto mt-6 max-w-6xl space-y-6 px-4 sm:px-6">
+      <div className="demos-and-tutorials-that-root">
+        <DemosAndTutorialsThat
+          onUploadClick={() => scrollToAudit("upload")}
+          onDemoClick={() => scrollToAudit("demo")}
+        />
+      </div>
+
+      <main id="audit" className="mx-auto mt-8 max-w-6xl space-y-6 px-4 sm:px-6">
         {/* Stepper */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white px-5 py-3 shadow-2xs">
           {[
