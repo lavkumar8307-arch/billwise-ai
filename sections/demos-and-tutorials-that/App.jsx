@@ -107,12 +107,12 @@ function Workflow() {
               const o = [92, 192, 292][i];
               return (
                 <g key={i}>
-                  <path d={`M194 ${y} C225.2 ${y},230.48 192,242 192`} />
-                  <path d={`M354 192 C364.8 192,364.8 ${o},384 ${o}`} />
+                  <path fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" d={`M194 ${y} C225.2 ${y},230.48 192,242 192`} />
+                  <path fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" d={`M354 192 C364.8 192,364.8 ${o},384 ${o}`} />
                   {active === i && (
                     <>
-                      <path className="pulse" pathLength="1" key={"in" + i} d={`M194 ${y} C225.2 ${y},230.48 192,242 192`} />
-                      <path className="pulse outpulse" pathLength="1" d={`M354 192 C364.8 192,364.8 ${o},384 ${o}`} />
+                      <path fill="none" stroke="#ffffff" strokeWidth="2.5" className="pulse" pathLength="1" key={"in" + i} d={`M194 ${y} C225.2 ${y},230.48 192,242 192`} />
+                      <path fill="none" stroke="#ffffff" strokeWidth="2.5" className="pulse outpulse" pathLength="1" d={`M354 192 C364.8 192,364.8 ${o},384 ${o}`} />
                     </>
                   )}
                 </g>
@@ -222,27 +222,6 @@ export default function App({ lang = "en", onUploadClick, onDemoClick }) {
           </button>
         </div>
         <Workflow />
-        <div className="trust" style={{ marginTop: 96, marginBottom: 0 }}>
-          <h2>{s.heroTrustTitle}</h2>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
-            {["BILL_CORRECT", "EXPLAINED_BUT_HIGH", "LIKELY_ERROR", "CANNOT_VERIFY"].map((v) => (
-              <span
-                key={v}
-                style={{
-                  padding: "8px 14px",
-                  borderRadius: 999,
-                  background: "rgba(255,255,255,0.1)",
-                  color: "#fff",
-                  fontSize: 12,
-                  fontWeight: 600,
-                  border: "1px solid rgba(255,255,255,0.2)",
-                }}
-              >
-                {v.replace(/_/g, " ")}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </main>
   );
